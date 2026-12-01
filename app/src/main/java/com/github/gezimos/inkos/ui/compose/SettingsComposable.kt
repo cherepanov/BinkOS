@@ -52,6 +52,7 @@ import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -235,21 +236,26 @@ object SettingsComposable {
     fun PageIndicator(
         currentPage: Int,
         pageCount: Int,
-        modifier: Modifier = Modifier
+        modifier: Modifier = Modifier,
+        maxDots: Int = 8
     ) {
         // 只有一页时页码点没有信息量，直接不显示（与 PagedNavRow 的约定一致）
         if (pageCount <= 1) return
         val tintColor = SettingsTheme.color.settings
         val screenScale = rememberScreenScale()
         val islandsShape = LocalPrefs.current?.textIslandsShape ?: 0
+        // 与 PagedNavRow 相同：页数暴涨时不能每页一个点，否则挤掉同行标题（字母竖排）。
+        val dotCount = minOf(pageCount, maxDots.coerceAtLeast(1))
+        val windowStart = pagedDotWindowStart(currentPage, pageCount, dotCount)
 
         Row(
             modifier = modifier,
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.End
         ) {
-            for (i in 0 until pageCount) {
-                val selected = i == currentPage
+            for (i in 0 until dotCount) {
+                val page = windowStart + i
+                val selected = page == currentPage
                 val slotSize = 12.dp.scaled(screenScale)
                 val dotSize = if (selected) slotSize else slotSize * (10f / 12f)
                 val dotShape = ShapeHelper.getPageDotShape(islandsShape, dotSize)
@@ -526,19 +532,16 @@ object SettingsComposable {
         } else {
             14.sp.scaled(screenScale)
         }
-        Row(
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(vertical = 16.dp.scaled(screenScale)),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = text.uppercase(),
-                style = SettingsTheme.typography.header,
-                fontSize = effectiveFontSize,
-                fontWeight = FontWeight.Bold,
-            )
-        }
+        Text(
+            text = text.uppercase(),
+            style = SettingsTheme.typography.header,
+            fontSize = effectiveFontSize,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+            modifier = modifier.padding(vertical = 16.dp.scaled(screenScale)),
+        )
     }
 
 

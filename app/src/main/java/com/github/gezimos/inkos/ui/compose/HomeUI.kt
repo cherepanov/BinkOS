@@ -1018,7 +1018,11 @@ fun PageIndicator(
                 }
             }
 
-            repeat(totalPages) { index ->
+            val maxDots = 8
+            val dotCount = minOf(totalPages, maxDots)
+            val windowStart = pagedDotWindowStart(currentPage, totalPages, dotCount)
+            for (i in 0 until dotCount) {
+                val index = windowStart + i
                 val selected = index == currentPage
                 val thisSize = if (selected) dotSize else dotSize * (10f / 12f)
                 val thisShape = ShapeHelper.getPageDotShape(textIslandsShape, thisSize)

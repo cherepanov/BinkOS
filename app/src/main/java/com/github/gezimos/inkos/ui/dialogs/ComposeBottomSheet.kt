@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyRow
 import com.github.gezimos.inkos.ui.compose.SettingsComposable.PageIndicator
+import com.github.gezimos.inkos.ui.compose.pagedDotWindowStart
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.material.icons.rounded.FileOpen
 import com.github.gezimos.inkos.helper.IconUtility
@@ -3040,18 +3041,24 @@ fun ShortcutIconPickerSheet(
                             .clickable { if (pageIndex > 0) pageIndex-- }
                     )
                     Spacer(Modifier.width(12.dp.scaled(screenScale)))
-                    for (i in 0 until pageCount) {
-                        val selected = i == pageIndex
-                        Box(
-                            modifier = Modifier
-                                .padding(horizontal = dotSpacing / 2)
-                                .size(if (selected) dotSize else dotSize * (10f / 12f))
-                                .background(if (selected) textColor else bgColor, dotShape)
-                                .then(
-                                    if (!selected) Modifier.border(dotBorder, textColor, dotShape)
-                                    else Modifier
-                                )
-                        )
+                    run {
+                        val maxDots = 8
+                        val dotCount = minOf(pageCount, maxDots)
+                        val windowStart = pagedDotWindowStart(pageIndex, pageCount, dotCount)
+                        for (i in 0 until dotCount) {
+                            val page = windowStart + i
+                            val selected = page == pageIndex
+                            Box(
+                                modifier = Modifier
+                                    .padding(horizontal = dotSpacing / 2)
+                                    .size(if (selected) dotSize else dotSize * (10f / 12f))
+                                    .background(if (selected) textColor else bgColor, dotShape)
+                                    .then(
+                                        if (!selected) Modifier.border(dotBorder, textColor, dotShape)
+                                        else Modifier
+                                    )
+                            )
+                        }
                     }
                     Spacer(Modifier.width(12.dp.scaled(screenScale)))
                     Icon(
@@ -3524,22 +3531,28 @@ fun BadgeIndicatorPickerSheet(
                             .clickable { if (pageIndex > 0) pageIndex-- }
                     )
                     Spacer(Modifier.width(12.dp.scaled(screenScale)))
-                    for (i in 0 until pageCount) {
-                        val selected = i == pageIndex
-                        val thisSize = if (selected) dotSize else dotSize * (10f / 12f)
-                        val thisShape = ShapeHelper.getPageDotShape(islandsShape, thisSize)
-                        Box(
-                            modifier = Modifier.padding(horizontal = dotSpacing / 2).size(dotSize),
-                            contentAlignment = Alignment.Center
-                        ) {
+                    run {
+                        val maxDots = 8
+                        val dotCount = minOf(pageCount, maxDots)
+                        val windowStart = pagedDotWindowStart(pageIndex, pageCount, dotCount)
+                        for (i in 0 until dotCount) {
+                            val page = windowStart + i
+                            val selected = page == pageIndex
+                            val thisSize = if (selected) dotSize else dotSize * (10f / 12f)
+                            val thisShape = ShapeHelper.getPageDotShape(islandsShape, thisSize)
                             Box(
-                                modifier = Modifier
-                                    .size(thisSize)
-                                    .background(if (selected) textColor else bgColor, thisShape)
-                                    .then(
-                                        if (!selected) Modifier.border(thisSize * (1f / 6f), textColor, thisShape) else Modifier
-                                    )
-                            )
+                                modifier = Modifier.padding(horizontal = dotSpacing / 2).size(dotSize),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(thisSize)
+                                        .background(if (selected) textColor else bgColor, thisShape)
+                                        .then(
+                                            if (!selected) Modifier.border(thisSize * (1f / 6f), textColor, thisShape) else Modifier
+                                        )
+                                )
+                            }
                         }
                     }
                     Spacer(Modifier.width(12.dp.scaled(screenScale)))
