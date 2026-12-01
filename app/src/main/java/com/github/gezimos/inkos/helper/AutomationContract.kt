@@ -15,7 +15,7 @@ object AutomationContract {
         val guide: String? = null,
         val pkg: String? = null,
         val path: String? = null,
-        /** 应用内语言 tag：空串 = 跟随系统，其余如 "en" / "zh-CN"（仅 dest=language）。 */
+        /** 应用内语言 tag：空串 = 跟随系统，其余如 "en" / "zh-CN" / "ru"（仅 dest=language）。 */
         val language: String? = null
     ) {
         val isStateCommand: Boolean get() = dest in stateCommands
@@ -121,7 +121,8 @@ object AutomationContract {
     private val languageTags = mapOf(
         "system" to "", "follow_system" to "", "default" to "",
         "en" to "en", "english" to "en",
-        "zh" to "zh-CN", "zh-cn" to "zh-CN", "zh_cn" to "zh-CN", "chinese" to "zh-CN"
+        "zh" to "zh-CN", "zh-cn" to "zh-CN", "zh_cn" to "zh-CN", "chinese" to "zh-CN",
+        "ru" to "ru", "ru-ru" to "ru", "ru_ru" to "ru", "russian" to "ru"
     )
     private val stateCommands = setOf(
         "home_reset_off", "home_reset_on", "pager_margin", "pager_on", "pager_off", "bottomwidget",
@@ -224,8 +225,8 @@ object AutomationContract {
         }
         val language = if (dest == "language") {
             val raw = extras["language"] as? String
-                ?: return reject("language requires --es language system|en|zh-CN")
-            languageTags[raw.trim().lowercase(Locale.ROOT)] ?: return reject("Unknown language (use system, en or zh-CN)")
+                ?: return reject("language requires --es language system|en|zh-CN|ru")
+            languageTags[raw.trim().lowercase(Locale.ROOT)] ?: return reject("Unknown language (use system, en, zh-CN or ru)")
         } else {
             if (extras.containsKey("language")) return reject("language is only supported for language")
             null

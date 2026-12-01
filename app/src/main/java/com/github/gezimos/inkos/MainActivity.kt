@@ -214,7 +214,7 @@ class MainActivity : AppCompatActivity() {
      *    --ez skip_onboarding true   清掉首启标记（不再卡在引导）
      *    --ez refresh_eink true      打开界面后强制一次 GC16 全刷
      *    --ei onboarding_page N     仅 dest=onboarding，直接打开第 N 页（0..7，需 confirm_write）
-     *    --es language system|en|zh-CN   仅 dest=language，写语言偏好并重建界面（需 confirm_write）
+     *    --es language system|en|zh-CN|ru   仅 dest=language，写语言偏好并重建界面（需 confirm_write）
      *
      * @return true 表示这条 intent 已被自动化入口处理，调用方不必再走普通分支。
      */
