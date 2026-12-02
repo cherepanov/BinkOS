@@ -453,11 +453,12 @@ object SettingsComposable {
                 } else {
                     (SettingsTheme.typography.title.fontSize.value * 0.65f).sp
                 }
+                val textColor = if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.title.color
                 Text(
                     text = title,
                     style = SettingsTheme.typography.title,
                     fontSize = titleFontSize,
-                    color = if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.title.color
+                    color = textColor
                 )
                 if (description != null) {
                     Text(
@@ -471,16 +472,16 @@ object SettingsComposable {
                         }
                     )
                 }
-            }
-
-            if (value != null) {
-                Spacer(modifier = Modifier.width(12.dp))
-                Text(
-                    text = value,
-                    style = SettingsTheme.typography.item,
-                    fontSize = if (valueFontSize.isSpecified) valueFontSize else titleFontSize,
-                    color = if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.item.color
-                )
+                if (value != null) {
+                    Text(
+                        text = value,
+                        style = SettingsTheme.typography.item,
+                        fontSize = if (valueFontSize.isSpecified) valueFontSize else titleFontSize,
+                        color = if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.item.color,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
         }
     }
@@ -549,13 +550,15 @@ object SettingsComposable {
     fun CustomToggleSwitch(
         checked: Boolean,
         onCheckedChange: (Boolean) -> Unit,
-        tint: Color = SettingsTheme.typography.title.color
+        tint: Color = SettingsTheme.typography.title.color,
+        /** Knob/track diameter; settings list uses a larger value so the control reads as an icon. */
+        knobSize: Dp = 12.dp,
     ) {
         val screenScale = rememberScreenScale()
-        val circleDiameter = 12.dp.scaled(screenScale)
-        val circleBorder = 2.5.dp.scaled(screenScale)
-        val lineWidth = 12.dp.scaled(screenScale)
-        val lineHeight = 2.5.dp.scaled(screenScale)
+        val circleDiameter = knobSize.scaled(screenScale)
+        val circleBorder = (knobSize.value * 0.2f).dp.scaled(screenScale)
+        val lineWidth = knobSize.scaled(screenScale)
+        val lineHeight = (knobSize.value * 0.2f).dp.scaled(screenScale)
 
         val switchColor = tint
 
@@ -598,8 +601,8 @@ object SettingsComposable {
     fun AlignmentIcon(alignment: Int, tint: Color = Theme.colors.text, size: Dp = 18.dp) {
         val screenScale = rememberScreenScale()
         val s = size.scaled(screenScale)
-        val lineH = 2.5.dp.scaled(screenScale)
-        val gap = 3.dp.scaled(screenScale)
+        val lineH = (size.value * 0.14f).dp.scaled(screenScale)
+        val gap = (size.value * 0.17f).dp.scaled(screenScale)
         val widths = listOf(1f, 0.5f, 0.85f)
         val hAlign = when (alignment) {
             0 -> Alignment.Start
@@ -657,33 +660,32 @@ object SettingsComposable {
                     indication = null
                 )
         ) {
-            Row(
+            val textColor = if (!enabled) prefTextColor.copy(alpha = 0.4f) else if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.title.color
+            Text(
+                text = text,
+                style = if (fontSize.isSpecified) {
+                    SettingsTheme.typography.title.copy(fontSize = fontSize)
+                } else SettingsTheme.typography.title,
+                color = textColor
+            )
+            if (description != null) {
+                val descFontSize = if (fontSize.isSpecified) (fontSize.value * 0.65f).sp else (SettingsTheme.typography.title.fontSize.value * 0.65f).sp
+                Text(
+                    text = description,
+                    style = SettingsTheme.typography.title,
+                    fontSize = descFontSize,
+                    color = textColor
+                )
+            }
+            Box(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                contentAlignment = Alignment.CenterEnd
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = text,
-                        style = if (fontSize.isSpecified) {
-                            SettingsTheme.typography.title.copy(fontSize = fontSize)
-                        } else SettingsTheme.typography.title,
-                        color = if (!enabled) prefTextColor.copy(alpha = 0.4f) else if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.title.color
-                    )
-                    if (description != null) {
-                        val descFontSize = if (fontSize.isSpecified) (fontSize.value * 0.65f).sp else (SettingsTheme.typography.title.fontSize.value * 0.65f).sp
-                        Text(
-                            text = description,
-                            style = SettingsTheme.typography.title,
-                            fontSize = descFontSize,
-                            color = if (!enabled) prefTextColor.copy(alpha = 0.4f) else if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.title.color
-                        )
-                    }
-                }
                 CustomToggleSwitch(
                     checked = defaultState,
                     onCheckedChange = { if (enabled) onCheckedChange(it) },
-                    tint = if (!enabled) prefTextColor.copy(alpha = 0.4f) else if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.title.color
+                    tint = textColor,
+                    knobSize = 22.dp,
                 )
             }
         }
@@ -725,45 +727,42 @@ object SettingsComposable {
                     indication = null
                 )
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                val textColor = if (!enabled) prefTextColor.copy(alpha = 0.4f) else if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.title.color
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = title,
-                        style = SettingsTheme.typography.title,
-                        fontSize = fontSize,
-                        color = textColor,
-                        maxLines = 1,
-                        softWrap = false,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (description != null) {
-                        val descFontSize = if (fontSize.isSpecified) (fontSize.value * 0.65f).sp else (SettingsTheme.typography.title.fontSize.value * 0.65f).sp
-                        Text(
-                            text = description,
-                            style = SettingsTheme.typography.title,
-                            fontSize = descFontSize,
-                            color = textColor
-                        )
-                    }
-                }
-
-                if (optionAlignment != null) {
+            val textColor = if (!enabled) prefTextColor.copy(alpha = 0.4f) else if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.title.color
+            Text(
+                text = title,
+                style = SettingsTheme.typography.title,
+                fontSize = fontSize,
+                color = textColor
+            )
+            if (description != null) {
+                val descFontSize = if (fontSize.isSpecified) (fontSize.value * 0.65f).sp else (SettingsTheme.typography.title.fontSize.value * 0.65f).sp
+                Text(
+                    text = description,
+                    style = SettingsTheme.typography.title,
+                    fontSize = descFontSize,
+                    color = textColor
+                )
+            }
+            if (optionAlignment != null) {
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.CenterEnd
+                ) {
                     AlignmentIcon(
                         alignment = optionAlignment,
-                        tint = if (!enabled) prefTextColor.copy(alpha = 0.4f) else if (isHighlighted) prefBackgroundColor else prefTextColor
-                    )
-                } else {
-                    Text(
-                        text = option,
-                        style = SettingsTheme.typography.item,
-                        fontSize = if (optionFontSize.isSpecified) optionFontSize else fontSize,
-                        color = if (!enabled) prefTextColor.copy(alpha = 0.4f) else if (isHighlighted) prefBackgroundColor else fontColor
+                        tint = if (!enabled) prefTextColor.copy(alpha = 0.4f) else if (isHighlighted) prefBackgroundColor else prefTextColor,
+                        size = 32.dp,
                     )
                 }
+            } else if (option.isNotEmpty()) {
+                Text(
+                    text = option,
+                    style = SettingsTheme.typography.item,
+                    fontSize = if (optionFontSize.isSpecified) optionFontSize else fontSize,
+                    color = if (!enabled) prefTextColor.copy(alpha = 0.4f) else if (isHighlighted) prefBackgroundColor else fontColor,
+                    textAlign = TextAlign.End,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
     }
@@ -798,62 +797,57 @@ object SettingsComposable {
                     indication = null
                 )
         ) {
+            val textColor = if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.title.color
+            Text(
+                text = title,
+                style = SettingsTheme.typography.title,
+                fontSize = fontSize,
+                color = textColor
+            )
+            if (description != null) {
+                val descFontSize = if (fontSize.isSpecified) (fontSize.value * 0.65f).sp else (SettingsTheme.typography.title.fontSize.value * 0.65f).sp
+                Text(
+                    text = description,
+                    style = SettingsTheme.typography.title,
+                    fontSize = descFontSize,
+                    color = textColor
+                )
+            }
+            // − value + under the copy, right-aligned like other setting values
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.End,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .widthIn(min = 108.dp)
             ) {
-                val textColor = if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.title.color
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = title,
-                        style = SettingsTheme.typography.title,
-                        fontSize = fontSize,
-                        color = textColor
-                    )
-                    if (description != null) {
-                        val descFontSize = if (fontSize.isSpecified) (fontSize.value * 0.65f).sp else (SettingsTheme.typography.title.fontSize.value * 0.65f).sp
-                        Text(
-                            text = description,
-                            style = SettingsTheme.typography.title,
-                            fontSize = descFontSize,
-                            color = textColor
-                        )
-                    }
-                }
-                // 右侧 − 数值 +：+ 与其它设置项的右侧控件右对齐
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.End,
-                    modifier = Modifier.widthIn(min = 108.dp)
-                ) {
-                    val activeColor = if (isHighlighted) prefBackgroundColor else prefTextColor
-                    Text(
-                        text = "−",
-                        style = SettingsTheme.typography.item,
-                        fontSize = fontSize,
-                        color = if (value > minValue) activeColor else activeColor.copy(alpha = 0.3f),
-                        modifier = Modifier
-                            .clickable(enabled = value > minValue) { onValueChange(value - 1) }
-                            .padding(start = 10.dp, end = 6.dp, top = 4.dp, bottom = 4.dp)
-                    )
-                    Text(
-                        text = value.toString(),
-                        style = SettingsTheme.typography.item,
-                        fontSize = fontSize,
-                        color = activeColor,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.widthIn(min = 28.dp)
-                    )
-                    Text(
-                        text = "+",
-                        style = SettingsTheme.typography.item,
-                        fontSize = fontSize,
-                        color = if (value < maxValue) activeColor else activeColor.copy(alpha = 0.3f),
-                        modifier = Modifier
-                            .clickable(enabled = value < maxValue) { onValueChange(value + 1) }
-                            .padding(start = 8.dp, top = 4.dp, bottom = 4.dp)
-                    )
-                }
+                val activeColor = if (isHighlighted) prefBackgroundColor else prefTextColor
+                Text(
+                    text = "−",
+                    style = SettingsTheme.typography.item,
+                    fontSize = fontSize,
+                    color = if (value > minValue) activeColor else activeColor.copy(alpha = 0.3f),
+                    modifier = Modifier
+                        .clickable(enabled = value > minValue) { onValueChange(value - 1) }
+                        .padding(end = 6.dp, top = 4.dp, bottom = 4.dp)
+                )
+                Text(
+                    text = value.toString(),
+                    style = SettingsTheme.typography.item,
+                    fontSize = fontSize,
+                    color = activeColor,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.widthIn(min = 28.dp)
+                )
+                Text(
+                    text = "+",
+                    style = SettingsTheme.typography.item,
+                    fontSize = fontSize,
+                    color = if (value < maxValue) activeColor else activeColor.copy(alpha = 0.3f),
+                    modifier = Modifier
+                        .clickable(enabled = value < maxValue) { onValueChange(value + 1) }
+                        .padding(start = 8.dp, top = 4.dp, bottom = 4.dp)
+                )
             }
         }
     }
@@ -892,49 +886,43 @@ object SettingsComposable {
                     indication = null
                 )
         ) {
+            val textColor = if (!enabled) prefTextColor.copy(alpha = 0.4f) else if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.title.color
+            Text(
+                text = title,
+                style = SettingsTheme.typography.title,
+                fontSize = fontSize,
+                color = textColor
+            )
+            if (description != null) {
+                val descFontSize = if (fontSize.isSpecified) (fontSize.value * 0.65f).sp else (SettingsTheme.typography.title.fontSize.value * 0.65f).sp
+                Text(
+                    text = description,
+                    style = SettingsTheme.typography.title,
+                    fontSize = descFontSize,
+                    color = if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.title.color
+                )
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = title,
-                        style = SettingsTheme.typography.title,
-                        fontSize = fontSize,
-                        color = if (!enabled) prefTextColor.copy(alpha = 0.4f) else if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.title.color
-                    )
-                    if (description != null) {
-                        val descFontSize = if (fontSize.isSpecified) (fontSize.value * 0.65f).sp else (SettingsTheme.typography.title.fontSize.value * 0.65f).sp
-                        Text(
-                            text = description,
-                            style = SettingsTheme.typography.title,
-                            fontSize = descFontSize,
-                            color = if (isHighlighted) prefBackgroundColor else SettingsTheme.typography.title.color
-                        )
-                    }
-                }
-
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(16.dp)
-                            .border(1.5.dp, if (isHighlighted) prefBackgroundColor else prefTextColor, CircleShape)
-                            .padding(1.5.dp)
-                            .border(1.dp, Color.White, CircleShape)
-                            .background(color1, CircleShape)
-                    )
-                    Box(
-                        modifier = Modifier
-                            .size(16.dp)
-                            .border(1.5.dp, if (isHighlighted) prefBackgroundColor else prefTextColor, CircleShape)
-                            .padding(1.5.dp)
-                            .border(1.dp, Color.White, CircleShape)
-                            .background(color2, CircleShape)
-                    )
-                }
+                Box(
+                    modifier = Modifier
+                        .size(24.dp)
+                        .border(1.5.dp, if (isHighlighted) prefBackgroundColor else prefTextColor, CircleShape)
+                        .padding(1.5.dp)
+                        .border(1.dp, Color.White, CircleShape)
+                        .background(color1, CircleShape)
+                )
+                Box(
+                    modifier = Modifier
+                        .size(24.dp)
+                        .border(1.5.dp, if (isHighlighted) prefBackgroundColor else prefTextColor, CircleShape)
+                        .padding(1.5.dp)
+                        .border(1.dp, Color.White, CircleShape)
+                        .background(color2, CircleShape)
+                )
             }
         }
     }
