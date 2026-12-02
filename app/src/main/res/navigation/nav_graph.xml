@@ -25,6 +25,9 @@
             android:id="@+id/action_mainFragment_to_hubFragment"
             app:destination="@id/hubFragment" />
         <action
+            android:id="@+id/action_mainFragment_to_phoneFragment"
+            app:destination="@id/phoneFragment" />
+        <action
             android:id="@+id/action_mainFragment_to_settingsFragment"
             app:destination="@id/settingsFragment" />
     </fragment>
@@ -86,6 +89,17 @@
         android:id="@+id/hubFragment"
         android:name="com.github.gezimos.inkos.ui.notifications.HubFragment"
         android:label="HubFragment" />
+
+    <fragment
+        android:id="@+id/phoneFragment"
+        android:name="com.github.gezimos.inkos.ui.phone.PhoneFragment"
+        android:label="PhoneFragment">
+        <argument
+            android:name="number"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+    </fragment>
 
     <fragment
         android:id="@+id/settingsFragment"

@@ -260,6 +260,10 @@ class Migration(val context: Context) {
             prefs.commitThemePickerShown(true) // Skip auto theme picker, it's embedded in onboarding
         }
 
+        try {
+            prefs.ensureInternalShortcutSelected(context, Constants.INKOS_SHORTCUT_PHONE)
+        } catch (_: Exception) {}
+
         prefs.appVersion = currentVersionCode
     }
 }

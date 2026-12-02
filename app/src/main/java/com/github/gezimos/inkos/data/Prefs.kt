@@ -234,7 +234,7 @@ class Prefs(val context: Context) {
         set(value) = prefs.edit { putInt("DATE_FORMAT_STYLE", value.coerceIn(0, 4)) }
 
     var showDate: Boolean
-        get() = prefs.getBoolean("SHOW_DATE", true)
+        get() = prefs.getBoolean("SHOW_DATE", false)
         set(value) = prefs.edit { putBoolean("SHOW_DATE", value) }
 
     var showDateBatteryCombo: Boolean
@@ -242,7 +242,7 @@ class Prefs(val context: Context) {
         set(value) = prefs.edit { putBoolean("SHOW_DATE_BATTERY_COMBO", value) }
 
     var showNotificationCount: Boolean
-        get() = prefs.getBoolean("SHOW_NOTIFICATION_COUNT", true)
+        get() = prefs.getBoolean("SHOW_NOTIFICATION_COUNT", false)
         set(value) = prefs.edit { putBoolean("SHOW_NOTIFICATION_COUNT", value) }
 
     var notificationCountSource: Int
@@ -257,7 +257,7 @@ class Prefs(val context: Context) {
         }
 
     var quoteText: String
-        get() = prefs.getString(QUOTE_TEXT, "Stay inspired") ?: "Stay inspired"
+        get() = prefs.getString(QUOTE_TEXT, "Keep it simple.") ?: "Keep it simple."
         set(value) = prefs.edit { putString(QUOTE_TEXT, value) }
 
     var quoteSize: Int
@@ -760,7 +760,7 @@ class Prefs(val context: Context) {
         set(value) = prefs.edit { putBoolean(EINK_REFRESH_HOME_BUTTON_ONLY, value) }
 
     var smallCapsApps: Boolean
-        get() = prefs.getBoolean(SMALL_CAPS_APPS, false)
+        get() = prefs.getBoolean(SMALL_CAPS_APPS, true)
         set(value) = prefs.edit { putBoolean(SMALL_CAPS_APPS, value) }
 
     var allCapsApps: Boolean
@@ -1077,20 +1077,20 @@ class Prefs(val context: Context) {
     // Home prefs (HomeFragment)
     // ------------------
     var homePager: Boolean
-        get() = prefs.getBoolean(HOME_PAGES_PAGER, true)
+        get() = prefs.getBoolean(HOME_PAGES_PAGER, false)
         set(value) = prefs.edit { putBoolean(HOME_PAGES_PAGER, value) }
 
 
     var homeReset: Boolean
-        get() = prefs.getBoolean(HOME_PAGE_RESET, false)
+        get() = prefs.getBoolean(HOME_PAGE_RESET, true)
         set(value) = prefs.edit { putBoolean(HOME_PAGE_RESET, value) }
 
     var homeAppsNum: Int
-        get() = prefs.getInt(HOME_APPS_NUM, 12)
+        get() = prefs.getInt(HOME_APPS_NUM, 6)
         set(value) = prefs.edit { putInt(HOME_APPS_NUM, value) }
 
     var homePagesNum: Int
-        get() = prefs.getInt(HOME_PAGES_NUM, 3)
+        get() = prefs.getInt(HOME_PAGES_NUM, 2)
         set(value) = prefs.edit { putInt(HOME_PAGES_NUM, value) }
 
     // ------------------
@@ -1153,7 +1153,7 @@ class Prefs(val context: Context) {
         set(value) = prefs.edit { if (value != null) putString("applied_theme_name", value) else remove("applied_theme_name") }
 
     var extendHomeAppsArea: Boolean
-        get() = prefs.getBoolean(HOME_CLICK_AREA, false)
+        get() = prefs.getBoolean(HOME_CLICK_AREA, true)
         set(value) = prefs.edit { putBoolean(HOME_CLICK_AREA, value) }
 
     var showStatusBar: Boolean
@@ -1169,7 +1169,7 @@ class Prefs(val context: Context) {
         set(value) = prefs.edit { putBoolean(SHOW_CLOCK, value) }
 
     var showAmPm: Boolean
-        get() = prefs.getBoolean(SHOW_AM_PM, true)
+        get() = prefs.getBoolean(SHOW_AM_PM, false)
         set(value) = prefs.edit { putBoolean(SHOW_AM_PM, value) }
 
     var showSecondClock: Boolean
@@ -1187,7 +1187,7 @@ class Prefs(val context: Context) {
     var bottomWidgetType: String
         get() {
             return prefs.getString(Constants.PrefKeys.BOTTOM_WIDGET_TYPE, null)
-                ?: Constants.BottomWidgetType.Quote.value
+                ?: Constants.BottomWidgetType.Disabled.value
         }
         set(value) = prefs.edit { putString(Constants.PrefKeys.BOTTOM_WIDGET_TYPE, value) }
 
@@ -1360,6 +1360,22 @@ class Prefs(val context: Context) {
             return false
         }
         return selected.contains(key)
+    }
+
+    /** Add a new inkos_* shortcut to an already-customized selection (idempotent). */
+    fun ensureInternalShortcutSelected(context: Context, shortcutId: String) {
+        val selected = prefs.getStringSet(SELECTED_APP_SHORTCUTS, null) ?: return
+        val prefix = "${context.packageName}|$shortcutId|"
+        if (selected.any { it.startsWith(prefix) }) return
+        val userHandle = selected
+            .firstOrNull { it.startsWith("${context.packageName}|inkos_") }
+            ?.substringAfterLast("|")
+            ?: "UserHandle{0}"
+        prefs.edit {
+            putStringSet(SELECTED_APP_SHORTCUTS, selected.toMutableSet().apply {
+                add("${context.packageName}|$shortcutId|$userHandle")
+            })
+        }
     }
 
     var swipeLeftAction: Constants.Action
@@ -1858,7 +1874,7 @@ var pageIndicatorMargin: Int
         set(value) = prefs.edit { putInt(Constants.PrefKeys.APP_DRAWER_ALIGNMENT, value.coerceIn(0, 2)) }
 
     var appDrawerSearchEnabled: Boolean
-        get() = prefs.getBoolean(Constants.PrefKeys.APP_DRAWER_SEARCH_ENABLED, true)
+        get() = prefs.getBoolean(Constants.PrefKeys.APP_DRAWER_SEARCH_ENABLED, false)
         set(value) = prefs.edit { putBoolean(Constants.PrefKeys.APP_DRAWER_SEARCH_ENABLED, value) }
 
     // Default: false (do not automatically open IME)
@@ -1936,7 +1952,7 @@ var pageIndicatorMargin: Int
 
     var homeDateAlignment: Int
         get() {
-            val v = prefs.getInt(Constants.PrefKeys.HOME_DATE_ALIGNMENT, -1)
+            val v = prefs.getInt(Constants.PrefKeys.HOME_DATE_ALIGNMENT, 2)
             return if (v == -1) homeAlignment else v
         }
         set(value) = prefs.edit { putInt(Constants.PrefKeys.HOME_DATE_ALIGNMENT, value.coerceIn(0, 2)) }
@@ -1958,7 +1974,7 @@ var pageIndicatorMargin: Int
         set(value) = prefs.edit { putBoolean(TEXT_ISLANDS_INVERTED, value) }
 
     var textIslandsShape: Int
-        get() = prefs.getInt(TEXT_ISLANDS_SHAPE, 0)
+        get() = prefs.getInt(TEXT_ISLANDS_SHAPE, 1)
         set(value) = prefs.edit { putInt(TEXT_ISLANDS_SHAPE, value.coerceIn(0, 2)) }
 
     var showIcons: Boolean
@@ -1990,7 +2006,7 @@ var pageIndicatorMargin: Int
         set(value) = prefs.edit { putInt(ICON_SOURCE_MODE, value.coerceIn(0, 6)) }
 
     var iconShape: Int
-        get() = prefs.getInt(ICON_SHAPE, 0)
+        get() = prefs.getInt(ICON_SHAPE, 1)
         set(value) = prefs.edit { putInt(ICON_SHAPE, value.coerceIn(0, 2)) }
 
     // Mode-4 (Tinted) matrix-tint contrast factor, stored as Int 0..30 (= 0.0..3.0 in 0.1 steps).

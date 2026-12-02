@@ -300,6 +300,7 @@ class AppsRepository(application: Application) {
     }
     
     fun onPackageChanged() {
+        com.github.gezimos.inkos.helper.DialerPackages.invalidate()
         cachedPrivateSpaceUser = try { profileManager.getPrivateSpaceUser() } catch (_: Exception) { null }
         refreshAppList(includeHiddenApps = false, flag = null)
     }
@@ -414,6 +415,21 @@ class AppsRepository(application: Application) {
                     }
                 }
 
+                // Hide third-party dialers — only the embedded Phone shortcut stays.
+                run {
+                    val before = filteredApps.size
+                    filteredApps.removeAll {
+                        it.shortcutId == null &&
+                            com.github.gezimos.inkos.helper.DialerPackages.isExternalDialer(
+                                appContext, it.activityPackage
+                            )
+                    }
+                    val removed = before - filteredApps.size
+                    if (removed > 0 && BuildConfig.DEBUG) {
+                        Log.d("AppsRepository", "dropped $removed external dialer app(s) from the app list")
+                    }
+                }
+
                 val privateSpaceUser = cachedPrivateSpaceUser
                 val isUnlocked = privateSpaceUser != null && !profileManager.isPrivateSpaceLocked()
                 _hasPrivateSpace.value = isUnlocked
@@ -471,7 +487,8 @@ class AppsRepository(application: Application) {
                 pkg == Constants.INKOS_SHORTCUT_SIMPLE_TRAY ||
                 pkg == Constants.INKOS_SHORTCUT_HUB ||
                 pkg == Constants.INKOS_SHORTCUT_RECENTS ||
-                pkg == Constants.INKOS_SHORTCUT_SETTINGS -> pkg
+                pkg == Constants.INKOS_SHORTCUT_SETTINGS ||
+                pkg == Constants.INKOS_SHORTCUT_PHONE -> pkg
                 else -> null
             } ?: return@map item
             val label = try {
@@ -482,6 +499,7 @@ class AppsRepository(application: Application) {
                     Constants.INKOS_SHORTCUT_HUB -> appContext.getString(R.string.shortcut_hub_short)
                     Constants.INKOS_SHORTCUT_RECENTS -> appContext.getString(R.string.shortcut_recents_short)
                     Constants.INKOS_SHORTCUT_SETTINGS -> appContext.getString(R.string.inkos_settings)
+                    Constants.INKOS_SHORTCUT_PHONE -> appContext.getString(R.string.shortcut_phone_short)
                     else -> return@map item
                 }
             } catch (_: Exception) {
@@ -530,6 +548,8 @@ class AppsRepository(application: Application) {
                             fragment.findNavController().navigate(R.id.recentsFragment)
                         Constants.INKOS_SHORTCUT_SETTINGS ->
                             fragment.findNavController().navigate(R.id.settingsFragment)
+                        Constants.INKOS_SHORTCUT_PHONE ->
+                            fragment.findNavController().navigate(R.id.phoneFragment)
                         else -> return false
                     }
                 } catch (t: Throwable) {

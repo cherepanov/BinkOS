@@ -109,6 +109,9 @@ object GestureHelper {
             Action.OpenHub -> {
                 fragment?.findNavController()?.navigate(R.id.hubFragment)
             }
+            Action.OpenPhone -> {
+                fragment?.findNavController()?.navigate(R.id.phoneFragment)
+            }
             Action.OpenSettings -> {
                 fragment?.findNavController()?.navigate(R.id.settingsFragment)
             }
@@ -225,7 +228,11 @@ object GestureHelper {
             if (app.activityPackage.isNotEmpty()) {
                 executeAction(context, fragment, viewModel, action, app)
             } else {
-                context.openDialerApp()
+                try {
+                    fragment?.findNavController()?.navigate(R.id.phoneFragment)
+                } catch (_: Exception) {
+                    context.openDialerApp()
+                }
             }
         } else {
             executeAction(context, fragment, viewModel, action)
