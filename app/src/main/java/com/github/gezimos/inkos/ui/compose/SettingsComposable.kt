@@ -735,7 +735,10 @@ object SettingsComposable {
                         text = title,
                         style = SettingsTheme.typography.title,
                         fontSize = fontSize,
-                        color = textColor
+                        color = textColor,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
                     )
                     if (description != null) {
                         val descFontSize = if (fontSize.isSpecified) (fontSize.value * 0.65f).sp else (SettingsTheme.typography.title.fontSize.value * 0.65f).sp

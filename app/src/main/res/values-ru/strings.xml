@@ -320,7 +320,7 @@
 
     <!-- App name display -->
     <string name="app_name_mode">Тип имени приложения</string>
-    <string name="app_name_mode_normal">Футляр для писем</string>
+    <string name="app_name_mode_normal">Как есть</string>
     <string name="app_name_mode_all_caps">ПРОПИСНЫЕ</string>
     <string name="small_caps_apps">строчные</string>
 
@@ -441,7 +441,7 @@
     <string name="auto_eink_refresh">Автоматическое обновление электронных чернил</string>
     <string name="auto_refresh_home_only">Автоматическое обновление только дома</string>
     <string name="eink_refresh_delay">Задержка обновления электронных чернил</string>
-    <string name="ui_scale">Шкала пользовательского интерфейса</string>
+    <string name="ui_scale">Масштаб UI</string>
     <string name="onboarding">Адаптация</string>
     <string name="guide">путеводитель</string>
     <string name="report_issues">Сообщить о проблемах</string>
@@ -853,7 +853,7 @@
     <string name="desc_settings_size">Размер текста для настроек</string>
     <string name="desc_apps_font">Шрифт для названий приложений</string>
     <string name="desc_apps_size">Размер текста для названий приложений</string>
-    <string name="desc_app_name_mode">Стиль футляра для писем</string>
+    <string name="desc_app_name_mode">Регистр букв</string>
     <string name="desc_clock_font">Шрифт для виджета часов</string>
     <string name="desc_clock_size">Размер текста для часов</string>
     <string name="desc_date_font">Шрифт для отображения даты</string>
