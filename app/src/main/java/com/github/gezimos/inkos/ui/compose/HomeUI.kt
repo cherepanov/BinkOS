@@ -160,6 +160,22 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
+/**
+ * Favorites top inset must clear the measured clock/date header (independent Box layers).
+ * Returns [userTopInsetDp] when the header has no height; otherwise max(user, topOffset + header + gap).
+ */
+internal fun homeAppsEffectiveTopInsetDp(
+    userTopInsetDp: Int,
+    topOffsetDp: Float,
+    headerHeightDp: Float,
+    gapDp: Float = 8f,
+): Int {
+    val user = userTopInsetDp.coerceAtLeast(0)
+    if (headerHeightDp <= 0f) return user
+    val clearance = (topOffsetDp + headerHeightDp + gapDp).toInt().coerceAtLeast(0)
+    return maxOf(user, clearance)
+}
+
 @Composable
 fun HomeUI(
     state: HomeUiRenderState,
@@ -363,6 +379,13 @@ fun HomeUI(
             )
         }
 
+        // Header and favorites are sibling layers; bump top inset so the app list can't sit under the clock/date.
+        val effectiveAppsTopInsetDp = homeAppsEffectiveTopInsetDp(
+            userTopInsetDp = state.homeAppsInsetTop,
+            topOffsetDp = topOffset.value,
+            headerHeightDp = headerHeightDp.value,
+        )
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -370,7 +393,7 @@ fun HomeUI(
                 .padding(
                     start = state.homeAppsInsetStart.dp,
                     end = state.homeAppsInsetEnd.dp,
-                    top = state.homeAppsInsetTop.dp,
+                    top = effectiveAppsTopInsetDp.dp,
                     bottom = state.homeAppsInsetBottom.dp
                 )
                 // 边距定义的是 App 的「显示区域」，超出的行裁掉，方便做主题区域
@@ -433,7 +456,7 @@ fun HomeUI(
                     // 贴着 App 显示区域的边框外侧留 4dp 安全边距，再取剩余空间的中点
                     .offset(
                         x = dotLeftDp,
-                        y = ((state.homeAppsInsetTop - state.homeAppsInsetBottom) / 2 + state.homeAppsYOffset).dp
+                        y = ((effectiveAppsTopInsetDp - state.homeAppsInsetBottom) / 2f + state.homeAppsYOffset).dp
                     )
             )
         }
