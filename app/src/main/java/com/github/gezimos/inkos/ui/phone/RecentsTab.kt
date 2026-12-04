@@ -8,15 +8,18 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -25,6 +28,7 @@ import com.github.gezimos.inkos.R
 import com.github.gezimos.inkos.style.Theme
 import com.github.gezimos.inkos.style.rememberScreenScale
 import com.github.gezimos.inkos.style.scaled
+import com.github.gezimos.inkos.ui.compose.SettingsComposable.rowFocusIsland
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.text.DateFormat
@@ -44,8 +48,9 @@ fun RecentsTab(
     val textColor = Theme.colors.text
     var entries by remember { mutableStateOf<List<CallLogEntry>?>(null) }
     var missedOnly by remember { mutableStateOf(false) }
+    var selectedIndex by remember { mutableIntStateOf(0) }
+    val listState = rememberLazyListState()
     val dateFormat = remember { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT) }
-    val focusMod = modifier.phoneContentFocus(contentFocused, onFocusExitUp)
 
     LaunchedEffect(Unit) {
         entries = withContext(Dispatchers.IO) {
@@ -54,6 +59,40 @@ fun RecentsTab(
     }
 
     val list = entries
+    val filtered = remember(list, missedOnly) {
+        when {
+            list == null -> emptyList()
+            missedOnly -> list.filter { it.type == PhoneCallType.MISSED }
+            else -> list
+        }
+    }
+
+    LaunchedEffect(contentFocused, filtered.size) {
+        if (contentFocused) selectedIndex = 0
+    }
+
+    LaunchedEffect(selectedIndex, filtered.size, contentFocused) {
+        if (filtered.isNotEmpty() && contentFocused) {
+            listState.scrollToIndexIfNeeded(selectedIndex.coerceIn(0, filtered.lastIndex))
+        }
+    }
+
+    fun callSelected() {
+        val entry = filtered.getOrNull(selectedIndex) ?: return
+        if (entry.number.isNotEmpty()) {
+            CallLauncher.call(activity, entry.number, onRequestCallPermission)
+        }
+    }
+
+    val focusMod = modifier.phoneListContentFocus(
+        contentFocused = contentFocused,
+        itemCount = filtered.size,
+        selectedIndex = selectedIndex,
+        onSelectedIndexChange = { selectedIndex = it },
+        onFocusExitUp = onFocusExitUp,
+        onActivate = { callSelected() },
+    )
+
     if (list == null) {
         Text(
             text = stringResource(R.string.phone_loading),
@@ -78,12 +117,11 @@ fun RecentsTab(
         return
     }
 
-    val filtered = if (missedOnly) list.filter { it.type == PhoneCallType.MISSED } else list
-
     Column(modifier = focusMod.fillMaxSize()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .focusProperties { canFocus = false }
                 .clickable { missedOnly = !missedOnly }
                 .padding(horizontal = 12.dp, vertical = 8.dp)
         ) {
@@ -97,12 +135,18 @@ fun RecentsTab(
                 fontSize = 14.sp.scaled(screenScale)
             )
         }
-        LazyColumn(modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
-            items(filtered, key = { it.id }) { entry ->
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp)
+        ) {
+            itemsIndexed(filtered, key = { _, e -> e.id }) { index, entry ->
+                val active = contentFocused && index == selectedIndex
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable {
+                        .then(Modifier.rowFocusIsland(active))
+                        .phoneListRowClick {
+                            selectedIndex = index
                             if (entry.number.isNotEmpty()) {
                                 CallLauncher.call(activity, entry.number, onRequestCallPermission)
                             }
@@ -111,12 +155,12 @@ fun RecentsTab(
                 ) {
                     Text(
                         text = entry.name ?: entry.number.ifEmpty { stringResource(R.string.phone_unknown) },
-                        color = textColor,
+                        color = if (active) Theme.colors.background else textColor,
                         fontSize = 18.sp.scaled(screenScale)
                     )
                     Text(
                         text = "${typeLabel(entry.type)} · ${dateFormat.format(Date(entry.dateMillis))}",
-                        color = textColor,
+                        color = if (active) Theme.colors.background else textColor,
                         fontSize = 13.sp.scaled(screenScale)
                     )
                 }

@@ -1,7 +1,6 @@
 package com.github.gezimos.inkos.ui.phone
 
 import android.app.Activity
-import android.content.res.Resources
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.provider.Settings
@@ -83,14 +82,6 @@ fun DialerUI(
     val rootFocus = remember { FocusRequester() }
     val speedDial = remember { SpeedDialPrefs(prefs.sharedPrefs) }
     var tones by remember { mutableStateOf<ToneGenerator?>(null) }
-
-    val showsCyrillic = remember(contacts) {
-        val systemLocales = Resources.getSystem().configuration.locales.let { list ->
-            (0 until list.size()).map(list::get)
-        }
-        systemLocales.any { it.language == "ru" } ||
-            contacts.any { c -> c.displayName.any { Character.UnicodeScript.of(it.code) == Character.UnicodeScript.CYRILLIC } }
-    }
 
     val suggestions = remember(number, contacts) {
         T9.suggest(number, contacts).take(4)
@@ -408,7 +399,6 @@ fun DialerUI(
                         val index = row * KeypadFocus.COLS + col
                         val key = KeypadFocus.keyAt(index)
                         val active = focusZone == DialerFocusZone.KEYPAD && padIndex == index
-                        val letters = T9.keypadLabel(key, showsCyrillic)
                         Box(
                             modifier = Modifier
                                 .weight(1f)
@@ -437,23 +427,12 @@ fun DialerUI(
                                 .padding(4.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(
-                                    text = key.toString(),
-                                    color = if (active) bgColor else textColor,
-                                    fontSize = 22.sp.scaled(screenScale),
-                                    fontWeight = FontWeight.Bold
-                                )
-                                if (letters.isNotEmpty()) {
-                                    Text(
-                                        text = letters,
-                                        color = if (active) bgColor else textColor,
-                                        fontSize = 10.sp.scaled(screenScale),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                            }
+                            Text(
+                                text = key.toString(),
+                                color = if (active) bgColor else textColor,
+                                fontSize = 22.sp.scaled(screenScale),
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                     }
                 }

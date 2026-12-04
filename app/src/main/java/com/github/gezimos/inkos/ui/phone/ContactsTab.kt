@@ -1,7 +1,6 @@
 package com.github.gezimos.inkos.ui.phone
 
 import android.app.Activity
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -25,6 +25,7 @@ import com.github.gezimos.inkos.R
 import com.github.gezimos.inkos.style.Theme
 import com.github.gezimos.inkos.style.rememberScreenScale
 import com.github.gezimos.inkos.style.scaled
+import com.github.gezimos.inkos.ui.compose.SettingsComposable.rowFocusIsland
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -40,12 +41,37 @@ fun ContactsTab(
     val screenScale = rememberScreenScale()
     val textColor = Theme.colors.text
     var contacts by remember { mutableStateOf<List<PhoneContact>>(emptyList()) }
+    var selectedIndex by remember { mutableIntStateOf(0) }
     val listState = rememberLazyListState()
-    val focusMod = modifier.phoneContentFocus(contentFocused, onFocusExitUp)
 
     LaunchedEffect(Unit) {
         contacts = withContext(Dispatchers.IO) { PhoneContactsLoader.loadWithPhones(context) }
     }
+
+    LaunchedEffect(contentFocused) {
+        if (contentFocused) selectedIndex = 0
+    }
+
+    LaunchedEffect(selectedIndex, contacts.size, contentFocused) {
+        if (contacts.isNotEmpty() && contentFocused) {
+            listState.scrollToIndexIfNeeded(selectedIndex.coerceIn(0, contacts.lastIndex))
+        }
+    }
+
+    fun callSelected() {
+        val contact = contacts.getOrNull(selectedIndex) ?: return
+        val number = contact.numbers.firstOrNull() ?: return
+        CallLauncher.call(activity, number, onRequestCallPermission)
+    }
+
+    val focusMod = modifier.phoneListContentFocus(
+        contentFocused = contentFocused,
+        itemCount = contacts.size,
+        selectedIndex = selectedIndex,
+        onSelectedIndexChange = { selectedIndex = it },
+        onFocusExitUp = onFocusExitUp,
+        onActivate = { callSelected() },
+    )
 
     if (contacts.isEmpty()) {
         Text(
@@ -63,25 +89,28 @@ fun ContactsTab(
         state = listState,
         modifier = focusMod.fillMaxSize().padding(horizontal = 12.dp.scaled(screenScale))
     ) {
-        itemsIndexed(contacts, key = { _, c -> c.id }) { _, contact ->
+        itemsIndexed(contacts, key = { _, c -> c.id }) { index, contact ->
+            val active = contentFocused && index == selectedIndex
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable {
-                        val number = contact.numbers.firstOrNull() ?: return@clickable
+                    .then(Modifier.rowFocusIsland(active))
+                    .phoneListRowClick {
+                        selectedIndex = index
+                        val number = contact.numbers.firstOrNull() ?: return@phoneListRowClick
                         CallLauncher.call(activity, number, onRequestCallPermission)
                     }
                     .padding(vertical = 10.dp.scaled(screenScale))
             ) {
                 Text(
                     text = contact.displayName,
-                    color = textColor,
+                    color = if (active) Theme.colors.background else textColor,
                     fontSize = 18.sp.scaled(screenScale)
                 )
                 contact.numbers.firstOrNull()?.let { num ->
                     Text(
                         text = num,
-                        color = textColor,
+                        color = if (active) Theme.colors.background else textColor,
                         fontSize = 14.sp.scaled(screenScale)
                     )
                 }
