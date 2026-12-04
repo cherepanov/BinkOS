@@ -6,7 +6,7 @@ import android.content.pm.LauncherApps
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -42,8 +42,11 @@ import com.github.gezimos.inkos.style.Theme
  * - 只接受系统 PinItemRequest（API 26+），且必须先通过 isValid、并让用户确认后才 accept + 存储；
  * - legacy ACTION_CREATE_SHORTCUT / INSTALL_SHORTCUT 明确拒绝并提示改用系统 pin API，不再静默注入本地数据；
  * - 取消时 reject() 并以 RESULT_CANCELED 结束。
+ *
+ * ComponentActivity（不是 AppCompatActivity）：manifest 用 platform Theme.Translucent.NoTitleBar，
+ * AppCompatActivity.setContentView 会直接崩进程。
  */
-class PinShortcutActivity : AppCompatActivity() {
+class PinShortcutActivity : ComponentActivity() {
 
     private var pendingRequest: LauncherApps.PinItemRequest? = null
 
