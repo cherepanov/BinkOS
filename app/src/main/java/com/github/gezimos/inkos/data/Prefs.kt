@@ -55,6 +55,10 @@ private const val LONG_SWIPE_THRESHOLD_RATIO = "LONG_SWIPE_THRESHOLD_RATIO"
 private const val DOUBLE_TAP_ACTION = "DOUBLE_TAP_ACTION"
 private const val HIDDEN_APPS = "HIDDEN_APPS"
 private const val LOCKED_APPS = "LOCKED_APPS"
+private const val APP_ALLOWLIST_ENABLED = "APP_ALLOWLIST_ENABLED"
+private const val APP_ALLOWLIST = "APP_ALLOWLIST"
+private const val APP_ALLOWLIST_PIN_HASH = "APP_ALLOWLIST_PIN_HASH"
+private const val APP_ALLOWLIST_PIN_SALT = "APP_ALLOWLIST_PIN_SALT"
 private const val LAUNCHER_FONT = "LAUNCHER_FONT"
 private const val APP_NAME = "APP_NAME"
 private const val APP_PACKAGE = "APP_PACKAGE"
@@ -1620,6 +1624,25 @@ class Prefs(val context: Context) {
     var lockedApps: MutableSet<String>
         get() = prefs.getStringSet(LOCKED_APPS, mutableSetOf()) as MutableSet<String>
         set(value) = prefs.edit { putStringSet(LOCKED_APPS, value) }
+
+    var appAllowlistEnabled: Boolean
+        get() = prefs.getBoolean(APP_ALLOWLIST_ENABLED, false)
+        set(value) = prefs.edit { putBoolean(APP_ALLOWLIST_ENABLED, value) }
+
+    var appAllowlist: MutableSet<String>
+        get() = prefs.getStringSet(APP_ALLOWLIST, mutableSetOf()) as MutableSet<String>
+        set(value) = prefs.edit { putStringSet(APP_ALLOWLIST, value) }
+
+    var appAllowlistPinHash: String
+        get() = prefs.getString(APP_ALLOWLIST_PIN_HASH, "").orEmpty()
+        set(value) = prefs.edit { putString(APP_ALLOWLIST_PIN_HASH, value) }
+
+    var appAllowlistPinSalt: String
+        get() = prefs.getString(APP_ALLOWLIST_PIN_SALT, "").orEmpty()
+        set(value) = prefs.edit { putString(APP_ALLOWLIST_PIN_SALT, value) }
+
+    val hasAppAllowlistPin: Boolean
+        get() = appAllowlistPinHash.isNotEmpty() && appAllowlistPinSalt.isNotEmpty()
     fun notifyPinnedShortcutsChanged() {
         _manualPreferenceChanges.value = _manualPreferenceChanges.value + 1
     }

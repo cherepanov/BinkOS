@@ -96,6 +96,7 @@ object Constants {
     const val INTERNAL_SETTINGS = "com.inkos.settings"
     const val INTERNAL_MUSIC = "com.inkos.music"
     const val INTERNAL_FILES = "com.inkos.files"
+    const val INTERNAL_PROTECTED = "com.inkos.protected"
 
     // Separators
     const val SEPARATOR_EMPTY = "com.inkos.separator.empty"
@@ -273,6 +274,7 @@ object Constants {
         SetQuoteWidget,
         EditFavorites,
         EditHiddenApps,
+        EditAllowlist,
         SetShortcutLeft,
         SetShortcutRight,
 

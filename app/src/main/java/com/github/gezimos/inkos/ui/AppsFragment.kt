@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.compose.foundation.background
@@ -58,6 +59,7 @@ import com.github.gezimos.inkos.R
 import com.github.gezimos.inkos.data.AppListItem
 import com.github.gezimos.inkos.data.Constants
 import com.github.gezimos.inkos.data.Prefs
+import com.github.gezimos.inkos.helper.AllowlistPin
 import com.github.gezimos.inkos.helper.EditModeHelper
 import com.github.gezimos.inkos.helper.getHexForOpacity
 import com.github.gezimos.inkos.helper.openAppInfo
@@ -92,6 +94,9 @@ class AppsFragment : Fragment() {
     private var currentSearchQuery: String = ""
     private var showSearchArg: Boolean = false
     private var searchMode: Int = -1 // -1=normal, 0=search (forces search bar + keyboard), 1=contacts (pre-loads all contacts)
+    /** Snapshot for saving allowlist if the editor is left without Done (Back / swipe). */
+    private var pendingAllowlistSelection: List<AppListItem>? = null
+    private var allowlistReadyToSave: Boolean = false
 
     private var pendingUninstallPackage: String? = null
     private val uninstallLauncher =
@@ -123,7 +128,11 @@ class AppsFragment : Fragment() {
         showSearchArg = arguments?.getBoolean("showSearch", false) ?: false
         searchMode = arguments?.getInt("searchMode", -1) ?: -1
 
-        val includeHidden = flag == Constants.AppDrawerFlag.SetHomeApp || flag == Constants.AppDrawerFlag.HiddenApps || flag == Constants.AppDrawerFlag.EditFavorites || flag == Constants.AppDrawerFlag.EditHiddenApps
+        val includeHidden = flag == Constants.AppDrawerFlag.SetHomeApp ||
+            flag == Constants.AppDrawerFlag.HiddenApps ||
+            flag == Constants.AppDrawerFlag.EditFavorites ||
+            flag == Constants.AppDrawerFlag.EditHiddenApps ||
+            flag == Constants.AppDrawerFlag.EditAllowlist
 
         if (includeHidden || flag == Constants.AppDrawerFlag.HiddenApps) {
             viewModel.getAppList(includeHiddenApps = includeHidden, flag = flag)
@@ -164,14 +173,19 @@ class AppsFragment : Fragment() {
                     if (appsDrawer.appList.isEmpty()) {
                         viewModel.getAppList(includeHiddenApps = false, flag = flag)
                     }
-                    if ((flag == Constants.AppDrawerFlag.HiddenApps || flag == Constants.AppDrawerFlag.EditHiddenApps) && appsDrawer.hiddenApps.isEmpty()) {
+                    if ((flag == Constants.AppDrawerFlag.HiddenApps ||
+                            flag == Constants.AppDrawerFlag.EditHiddenApps ||
+                            flag == Constants.AppDrawerFlag.EditAllowlist) &&
+                        appsDrawer.hiddenApps.isEmpty()
+                    ) {
                         viewModel.getHiddenApps()
                     }
                 }
 
                 val baseAppList = when (flag) {
                     Constants.AppDrawerFlag.HiddenApps -> appsDrawer.hiddenApps
-                    Constants.AppDrawerFlag.EditHiddenApps -> appsDrawer.appList + appsDrawer.hiddenApps
+                    Constants.AppDrawerFlag.EditHiddenApps,
+                    Constants.AppDrawerFlag.EditAllowlist -> appsDrawer.appList + appsDrawer.hiddenApps
                     else -> appsDrawer.appList
                 }
                 val appsForDrawer = remember(baseAppList, flag) {
@@ -223,10 +237,40 @@ class AppsFragment : Fragment() {
                         hiddenInitialized = true
                     }
                 }
+
+                var allowlistInitialized by remember { mutableStateOf(false) }
+                LaunchedEffect(flag, appsForDrawer) {
+                    if (flag == Constants.AppDrawerFlag.EditAllowlist && !allowlistInitialized && appsForDrawer.isNotEmpty()) {
+                        val allowed = prefs.appAllowlist
+                        state.selectedAllowlist.clear()
+                        appsForDrawer.forEach { app ->
+                            if (AllowlistPin.matchesAllowlist(app, allowed)) {
+                                state.selectedAllowlist.add(app)
+                            }
+                        }
+                        allowlistInitialized = true
+                        allowlistReadyToSave = true
+                        pendingAllowlistSelection = state.selectedAllowlist.toList()
+                    }
+                }
+
+                LaunchedEffect(state.selectedAllowlist.size, allowlistInitialized) {
+                    if (flag == Constants.AppDrawerFlag.EditAllowlist && allowlistInitialized) {
+                        pendingAllowlistSelection = state.selectedAllowlist.toList()
+                    }
+                }
+
+                BackHandler(enabled = flag == Constants.AppDrawerFlag.EditAllowlist) {
+                    finishAllowlistEditor(state.selectedAllowlist.toList())
+                }
                 
                 // Disable search for SetHomeApp/EditFavorites
                 LaunchedEffect(appsDrawer.appDrawerSearchEnabled, flag) {
-                    state.searchEnabled = (appsDrawer.appDrawerSearchEnabled || searchMode >= 0) && flag != Constants.AppDrawerFlag.SetHomeApp && flag != Constants.AppDrawerFlag.EditFavorites && flag != Constants.AppDrawerFlag.EditHiddenApps
+                    state.searchEnabled = (appsDrawer.appDrawerSearchEnabled || searchMode >= 0) &&
+                        flag != Constants.AppDrawerFlag.SetHomeApp &&
+                        flag != Constants.AppDrawerFlag.EditFavorites &&
+                        flag != Constants.AppDrawerFlag.EditHiddenApps &&
+                        flag != Constants.AppDrawerFlag.EditAllowlist
                 }
                 
                 LaunchedEffect(state.showRenameOverlay) {
@@ -311,7 +355,12 @@ class AppsFragment : Fragment() {
                     }
                     val headerRows = remember(appsDrawer.appDrawerSearchEnabled, state.searchEnabled, state.isHiddenAppsMode, flag) {
                         var rows = 0
-                        if (flag == Constants.AppDrawerFlag.SetHomeApp || flag == Constants.AppDrawerFlag.HiddenApps || flag == Constants.AppDrawerFlag.EditFavorites || flag == Constants.AppDrawerFlag.EditHiddenApps) {
+                        if (flag == Constants.AppDrawerFlag.SetHomeApp ||
+                            flag == Constants.AppDrawerFlag.HiddenApps ||
+                            flag == Constants.AppDrawerFlag.EditFavorites ||
+                            flag == Constants.AppDrawerFlag.EditHiddenApps ||
+                            flag == Constants.AppDrawerFlag.EditAllowlist
+                        ) {
                             rows++
                         }
                         if (!state.isHiddenAppsMode && state.searchEnabled) {
@@ -354,6 +403,9 @@ class AppsFragment : Fragment() {
                                 state.selectedHidden.any { it.activityPackage == app.activityPackage && it.activityClass == app.activityClass }
                             }
                             checked.sorted() + unchecked.sorted()
+                        } else if (state.isEditAllowlistMode) {
+                            // Keep stable order so toggling a checkbox doesn't jump the list.
+                            state.apps.sorted()
                         } else {
                             when (appsDrawer.appDrawerSortOrder) {
                                 1 -> { // Most Used
@@ -467,6 +519,14 @@ class AppsFragment : Fragment() {
 
                 val filteredApps by remember {
                     derivedStateOf {
+                        val allowlistOn = flag == Constants.AppDrawerFlag.LaunchApp && prefs.appAllowlistEnabled
+                        val allowlist = if (allowlistOn) prefs.appAllowlist else emptySet()
+                        val visibleApps = if (allowlistOn) {
+                            sortedApps.filter { AllowlistPin.matchesAllowlist(it, allowlist) }
+                        } else {
+                            sortedApps
+                        }
+
                         val query = state.searchQuery.text
                         val isSearchActive = query.isNotBlank() && !state.isHiddenAppsMode && state.azFilterLetter == null
 
@@ -476,11 +536,11 @@ class AppsFragment : Fragment() {
                             sortedApps
                         } else if (state.azFilterLetter != null) {
                             val filterChar = state.azFilterLetter!!
-                            sortedApps.filter { app ->
+                            visibleApps.filter { app ->
                                 app.normalizedFirstChar == filterChar
                             }
                         } else if (!isSearchActive) {
-                            sortedApps
+                            visibleApps
                         } else {
                             buildList {
                                 val normalizedQuery = SearchHelper.normalizeString(query)
@@ -502,14 +562,14 @@ class AppsFragment : Fragment() {
                                     return 0
                                 }
 
-                                for (app in sortedApps) {
+                                for (app in visibleApps) {
                                     var score = scoreApp(app)
                                     if (score > 0) {
                                         score += SearchHelper.getFrequencyBoost(ctx, normalizedQuery, app.activityPackage)
                                         scored.add(app to score)
                                     }
                                 }
-                                if (appsDrawer.appDrawerSearchHiddenAppsEnabled) {
+                                if (!allowlistOn && appsDrawer.appDrawerSearchHiddenAppsEnabled) {
                                     for (app in appsDrawer.hiddenApps) {
                                         var score = scoreApp(app)
                                         if (score > 0) {
@@ -519,34 +579,36 @@ class AppsFragment : Fragment() {
                                     }
                                 }
 
-                                val contactScored = ArrayList<Pair<AppListItem, Int>>()
-                                for (app in allContacts) {
-                                    val score = SearchHelper.scorePreNormalized(app.normalizedLabel, normalizedQuery, 75, app.label)
-                                    if (score > 0) contactScored.add(app to score)
-                                }
-                                contactScored.sortByDescending { it.second }
-                                for (i in 0 until contactScored.size.coerceAtMost(10)) {
-                                    scored.add(contactScored[i])
-                                }
+                                if (!allowlistOn) {
+                                    val contactScored = ArrayList<Pair<AppListItem, Int>>()
+                                    for (app in allContacts) {
+                                        val score = SearchHelper.scorePreNormalized(app.normalizedLabel, normalizedQuery, 75, app.label)
+                                        if (score > 0) contactScored.add(app to score)
+                                    }
+                                    contactScored.sortByDescending { it.second }
+                                    for (i in 0 until contactScored.size.coerceAtMost(10)) {
+                                        scored.add(contactScored[i])
+                                    }
 
-                                for ((index, app) in settingsSearchResults.withIndex()) {
-                                    scored.add(app to (45 - index))
-                                }
+                                    for ((index, app) in settingsSearchResults.withIndex()) {
+                                        scored.add(app to (45 - index))
+                                    }
 
-                                for (app in musicSearchResults) {
-                                    val score = SearchHelper.scoreStrict(app.normalizedLabel, normalizedQuery, 40)
-                                    if (score > 0) scored.add(app to score)
-                                }
+                                    for (app in musicSearchResults) {
+                                        val score = SearchHelper.scoreStrict(app.normalizedLabel, normalizedQuery, 40)
+                                        if (score > 0) scored.add(app to score)
+                                    }
 
-                                for (app in fileSearchResults) {
-                                    val score = SearchHelper.scoreStrict(app.normalizedLabel, normalizedQuery, 40)
-                                    if (score > 0) scored.add(app to score)
+                                    for (app in fileSearchResults) {
+                                        val score = SearchHelper.scoreStrict(app.normalizedLabel, normalizedQuery, 40)
+                                        if (score > 0) scored.add(app to score)
+                                    }
                                 }
 
                                 scored.sortByDescending { it.second }
                                 for ((app, _) in scored) add(app)
 
-                                if (appsDrawer.appDrawerSearchWebEnabled) {
+                                if (!allowlistOn && appsDrawer.appDrawerSearchWebEnabled) {
                                     add(SearchHelper.createWebSearchItem(query))
                                 }
                             }
@@ -560,7 +622,7 @@ class AppsFragment : Fragment() {
                             && state.azFilterLetter == null
                             && state.searchQuery.text.isBlank()
                             && !state.privateSpaceFilter
-                        if (showSeparators) {
+                        val withSeps = if (showSeparators) {
                             val u = android.os.Process.myUserHandle()
                             val separators = listOf(
                                 AppListItem(activityLabel = " ", activityPackage = Constants.SEPARATOR_EMPTY, activityClass = "", user = u, customLabel = context.getString(R.string.separator_empty)),
@@ -570,6 +632,23 @@ class AppsFragment : Fragment() {
                             val selectedPkgs = state.selectedFavorites.map { it.activityPackage }.toSet()
                             filteredApps + separators.filter { it.activityPackage !in selectedPkgs }
                         } else filteredApps
+
+                        if (flag == Constants.AppDrawerFlag.LaunchApp &&
+                            state.azFilterLetter == null &&
+                            state.searchQuery.text.isBlank() &&
+                            !state.privateSpaceFilter
+                        ) {
+                            val u = android.os.Process.myUserHandle()
+                            withSeps + AppListItem(
+                                activityLabel = context.getString(R.string.protected_entry),
+                                activityPackage = Constants.INTERNAL_PROTECTED,
+                                activityClass = "",
+                                user = u,
+                                customLabel = context.getString(R.string.protected_entry),
+                            )
+                        } else {
+                            withSeps
+                        }
                     }
                 }
 
@@ -872,8 +951,14 @@ class AppsFragment : Fragment() {
                                                     }
                                                 }
                                             },
-                                            onNavigateBack = { findNavController().popBackStack() },
-                                            showAzFilter = appsDrawer.appDrawerAzFilter && !state.showRenameOverlay && !state.isHiddenAppsMode && !state.isEditFavoritesMode && !state.isEditHiddenMode,
+                                            onNavigateBack = {
+                                                if (flag == Constants.AppDrawerFlag.EditAllowlist) {
+                                                    finishAllowlistEditor(state.selectedAllowlist.toList())
+                                                } else {
+                                                    findNavController().popBackStack()
+                                                }
+                                            },
+                                            showAzFilter = appsDrawer.appDrawerAzFilter && !state.showRenameOverlay && !state.isHiddenAppsMode && !state.isEditFavoritesMode && !state.isEditHiddenMode && !state.isEditAllowlistMode,
                                             azFilterFocused = state.azFilterFocused,
                                             onAzFilterFocusChange = { focused ->
                                                 state.azFilterFocused = focused
@@ -920,10 +1005,10 @@ class AppsFragment : Fragment() {
                                                 } catch (_: Exception) {}
                                             },
                                             // Selection-mode DPAD support (Edit Favorites / Edit Hidden Apps)
-                                            isEditFavoritesMode = state.isEditFavoritesMode || state.isEditHiddenMode,
+                                            isEditFavoritesMode = state.isEditFavoritesMode || state.isEditHiddenMode || state.isEditAllowlistMode,
                                             allowDragReorder = state.isEditFavoritesMode,
                                             titleFocusable = flag == Constants.AppDrawerFlag.HiddenApps,
-                                            hasDoneButton = state.isEditFavoritesMode || state.isEditHiddenMode,
+                                            hasDoneButton = state.isEditFavoritesMode || state.isEditHiddenMode || state.isEditAllowlistMode,
                                             doneFocused = state.doneFocused,
                                             onDoneFocusChange = { focused ->
                                                 state.doneFocused = focused
@@ -934,6 +1019,9 @@ class AppsFragment : Fragment() {
                                                     state.isEditHiddenMode -> {
                                                         viewModel.saveEditHiddenApps(state.selectedHidden.toList())
                                                         findNavController().popBackStack()
+                                                    }
+                                                    state.isEditAllowlistMode -> {
+                                                        finishAllowlistEditor(state.selectedAllowlist.toList())
                                                     }
                                                     state.isEditFavoritesMode -> {
                                                         viewModel.saveEditFavorites(state.selectedFavorites.toList())
@@ -962,21 +1050,29 @@ class AppsFragment : Fragment() {
                                                     else -> {}
                                                 }
                                             },
-                                            onFavoriteToggle = if (state.isEditFavoritesMode || state.isEditHiddenMode) { { index ->
+                                            onFavoriteToggle = if (state.isEditFavoritesMode || state.isEditHiddenMode || state.isEditAllowlistMode) { { index ->
                                                 val app = displayApps.getOrNull(index)
                                                 if (app != null) {
-                                                    if (state.isEditHiddenMode) {
-                                                        val existingIndex = state.selectedHidden.indexOfFirst { it.activityPackage == app.activityPackage && it.activityClass == app.activityClass }
-                                                        if (existingIndex >= 0) state.selectedHidden.removeAt(existingIndex)
-                                                        else state.selectedHidden.add(app)
-                                                    } else {
-                                                        val existingIndex = state.selectedFavorites.indexOfFirst { it.activityPackage == app.activityPackage && it.activityClass == app.activityClass }
-                                                        if (existingIndex >= 0) {
-                                                            state.selectedFavorites.removeAt(existingIndex)
-                                                        } else if (state.selectedFavorites.size < prefs.homeAppsNum) {
-                                                            state.selectedFavorites.add(app)
-                                                        } else {
-                                                            Toast.makeText(requireContext(), getString(R.string.max_favorites_reached, prefs.homeAppsNum), Toast.LENGTH_SHORT).show()
+                                                    when {
+                                                        state.isEditHiddenMode -> {
+                                                            val existingIndex = state.selectedHidden.indexOfFirst { it.activityPackage == app.activityPackage && it.activityClass == app.activityClass }
+                                                            if (existingIndex >= 0) state.selectedHidden.removeAt(existingIndex)
+                                                            else state.selectedHidden.add(app)
+                                                        }
+                                                        state.isEditAllowlistMode -> {
+                                                            val existingIndex = state.selectedAllowlist.indexOfFirst { it.activityPackage == app.activityPackage && it.activityClass == app.activityClass }
+                                                            if (existingIndex >= 0) state.selectedAllowlist.removeAt(existingIndex)
+                                                            else state.selectedAllowlist.add(app)
+                                                        }
+                                                        else -> {
+                                                            val existingIndex = state.selectedFavorites.indexOfFirst { it.activityPackage == app.activityPackage && it.activityClass == app.activityClass }
+                                                            if (existingIndex >= 0) {
+                                                                state.selectedFavorites.removeAt(existingIndex)
+                                                            } else if (state.selectedFavorites.size < prefs.homeAppsNum) {
+                                                                state.selectedFavorites.add(app)
+                                                            } else {
+                                                                Toast.makeText(requireContext(), getString(R.string.max_favorites_reached, prefs.homeAppsNum), Toast.LENGTH_SHORT).show()
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -1028,9 +1124,13 @@ class AppsFragment : Fragment() {
                                                     }
                                                 }
                                             },
-                                            isItemChecked = if (state.isEditFavoritesMode || state.isEditHiddenMode) { { index ->
+                                            isItemChecked = if (state.isEditFavoritesMode || state.isEditHiddenMode || state.isEditAllowlistMode) { { index ->
                                                 val app = displayApps.getOrNull(index)
-                                                val targetList = if (state.isEditHiddenMode) state.selectedHidden else state.selectedFavorites
+                                                val targetList = when {
+                                                    state.isEditHiddenMode -> state.selectedHidden
+                                                    state.isEditAllowlistMode -> state.selectedAllowlist
+                                                    else -> state.selectedFavorites
+                                                }
                                                 app != null && targetList.any {
                                                     it.activityPackage == app.activityPackage && it.activityClass == app.activityClass
                                                 }
@@ -1117,7 +1217,7 @@ class AppsFragment : Fragment() {
                                             if (state.draggingIndex != null) return@gestureHelper
                                             val closeDirection = com.github.gezimos.inkos.helper.GestureBindings
                                                 .closeDirectionOrNull(Constants.Action.OpenAppDrawer, prefs)
-                                            if (closeDirection != null && direction == closeDirection && flag != Constants.AppDrawerFlag.EditFavorites && flag != Constants.AppDrawerFlag.EditHiddenApps) {
+                                            if (closeDirection != null && direction == closeDirection && flag != Constants.AppDrawerFlag.EditFavorites && flag != Constants.AppDrawerFlag.EditHiddenApps && flag != Constants.AppDrawerFlag.EditAllowlist) {
                                                 vibratePage()
                                                 findNavController().popBackStack()
                                             }
@@ -1138,7 +1238,9 @@ class AppsFragment : Fragment() {
                                     handleAppClick(app)
                                 },
                                 onAppLongClick = { app ->
-                                    if (EditModeHelper.isEditMode()) {
+                                    if (app.activityPackage == Constants.INTERNAL_PROTECTED) {
+                                        // no context menu for Protected footer
+                                    } else if (EditModeHelper.isEditMode()) {
                                         EditModeHelper.showAppDrawerSettings(context, fragment, prefs, { }, folderPickerLauncher)
                                     } else {
                                         state.selectedItemIndex = displayApps.indexOf(app)
@@ -1252,6 +1354,14 @@ class AppsFragment : Fragment() {
                                             state.selectedHidden.add(app)
                                         }
                                     }
+                                    Constants.AppDrawerFlag.EditAllowlist -> { app ->
+                                        val existingIndex = state.selectedAllowlist.indexOfFirst { it.activityPackage == app.activityPackage && it.activityClass == app.activityClass }
+                                        if (existingIndex >= 0) {
+                                            state.selectedAllowlist.removeAt(existingIndex)
+                                        } else {
+                                            state.selectedAllowlist.add(app)
+                                        }
+                                    }
                                     else -> null
                                 },
                                 onDone = when (flag) {
@@ -1267,11 +1377,17 @@ class AppsFragment : Fragment() {
                                             findNavController().popBackStack()
                                         }
                                     }
+                                    Constants.AppDrawerFlag.EditAllowlist -> {
+                                        {
+                                            finishAllowlistEditor(state.selectedAllowlist.toList())
+                                        }
+                                    }
                                     else -> null
                                 },
                                 selectedFavoritesCount = when (flag) {
                                     Constants.AppDrawerFlag.EditFavorites -> state.selectedFavorites.size
                                     Constants.AppDrawerFlag.EditHiddenApps -> state.selectedHidden.size
+                                    Constants.AppDrawerFlag.EditAllowlist -> state.selectedAllowlist.size
                                     else -> 0
                                 },
                                 maxFavorites = if (flag == Constants.AppDrawerFlag.EditFavorites) maxFavoritesState else 0,
@@ -1281,6 +1397,9 @@ class AppsFragment : Fragment() {
                                     }
                                     Constants.AppDrawerFlag.EditHiddenApps -> { app ->
                                         state.selectedHidden.any { it.activityPackage == app.activityPackage && it.activityClass == app.activityClass }
+                                    }
+                                    Constants.AppDrawerFlag.EditAllowlist -> { app ->
+                                        state.selectedAllowlist.any { it.activityPackage == app.activityPackage && it.activityClass == app.activityClass }
                                     }
                                     else -> null
                                 },
@@ -1307,7 +1426,7 @@ class AppsFragment : Fragment() {
 
                             val azLetters = appsDrawer.azLetters
 
-                            if (isCalculated && appsDrawer.appDrawerAzFilter && !state.showRenameOverlay && !state.isHiddenAppsMode && !state.isEditFavoritesMode && !state.isEditHiddenMode) {
+                            if (isCalculated && appsDrawer.appDrawerAzFilter && !state.showRenameOverlay && !state.isHiddenAppsMode && !state.isEditFavoritesMode && !state.isEditHiddenMode && !state.isEditAllowlistMode) {
                                 AZSidebar(
                                     modifier = Modifier
                                         .align(if (appsDrawer.appDrawerAlignment == 2) Alignment.CenterStart else Alignment.CenterEnd),
@@ -1398,7 +1517,10 @@ class AppsFragment : Fragment() {
     }
 
     private fun handleAppClick(app: AppListItem) {
-        if (flag == Constants.AppDrawerFlag.EditFavorites || flag == Constants.AppDrawerFlag.EditHiddenApps) return
+        if (flag == Constants.AppDrawerFlag.EditFavorites ||
+            flag == Constants.AppDrawerFlag.EditHiddenApps ||
+            flag == Constants.AppDrawerFlag.EditAllowlist
+        ) return
 
         // 诊断日志：报告「被激活的到底是哪一条」。触摸和键盘都汇聚到这里，但键盘路径
         // 是 `displayApps.getOrNull(state.selectedItemIndex)` 取出来的，所以这条日志能
@@ -1412,6 +1534,11 @@ class AppsFragment : Fragment() {
             "label=${app.label} pkg=${app.activityPackage} shortcut=${app.shortcutId} " +
                 "isShortcut=${app.isShortcut} flag=$flag"
         )
+
+        if (app.activityPackage == Constants.INTERNAL_PROTECTED) {
+            openProtectedEntry()
+            return
+        }
 
         // Record launch for frequency boosting
         if (currentSearchQuery.isNotBlank()) {
@@ -1606,7 +1733,8 @@ class AppsFragment : Fragment() {
             flag == Constants.AppDrawerFlag.SetQuoteWidget ||
             flag == Constants.AppDrawerFlag.SetDoubleTap ||
             flag == Constants.AppDrawerFlag.EditFavorites ||
-            flag == Constants.AppDrawerFlag.EditHiddenApps
+            flag == Constants.AppDrawerFlag.EditHiddenApps ||
+            flag == Constants.AppDrawerFlag.EditAllowlist
         ) {
             EditModeHelper.exitEditMode()
         }
@@ -1629,6 +1757,11 @@ class AppsFragment : Fragment() {
     }
 
     override fun onPause() {
+        if (flag == Constants.AppDrawerFlag.EditAllowlist && allowlistReadyToSave) {
+            pendingAllowlistSelection?.let { viewModel.saveEditAllowlist(it) }
+            allowlistReadyToSave = false
+            pendingAllowlistSelection = null
+        }
         try { hideKeyboard() } catch (_: Exception) {}
         super.onPause()
         val act = activity as? com.github.gezimos.inkos.MainActivity ?: return
@@ -1637,5 +1770,80 @@ class AppsFragment : Fragment() {
             viewModel.clearTypedCharReplay()
         } catch (_: Exception) {}
         act.suppressKeyForwarding = false
+    }
+
+    private fun finishAllowlistEditor(selection: List<AppListItem>) {
+        if (allowlistReadyToSave || selection.isNotEmpty() || prefs.appAllowlist.isNotEmpty()) {
+            viewModel.saveEditAllowlist(selection)
+        }
+        allowlistReadyToSave = false
+        pendingAllowlistSelection = null
+        findNavController().popBackStack()
+    }
+
+    private fun openProtectedEntry() {
+        if (!prefs.hasAppAllowlistPin) {
+            promptSetPin { openAllowlistEditor() }
+            return
+        }
+        dialogManager.showPinDialog(getString(R.string.protected_enter_pin)) { pin ->
+            if (!AllowlistPin.isValidFormat(pin) ||
+                !AllowlistPin.matches(pin, prefs.appAllowlistPinSalt, prefs.appAllowlistPinHash)
+            ) {
+                Toast.makeText(requireContext(), R.string.protected_pin_wrong, Toast.LENGTH_SHORT).show()
+                return@showPinDialog
+            }
+            viewModel.unlockAllowlistSession()
+            if (!prefs.appAllowlistEnabled) {
+                prefs.appAllowlistEnabled = true
+            }
+            dialogManager.showProtectedMenu(
+                onManageApps = { openAllowlistEditor() },
+                onChangePin = { promptSetPin { } },
+                onDisable = {
+                    dialogManager.showConfirmDialog(
+                        title = getString(R.string.protected_disable),
+                        message = getString(R.string.protected_disable),
+                        confirmText = getString(R.string.protected_disable),
+                    ) {
+                        viewModel.disableAppAllowlist()
+                        Toast.makeText(requireContext(), R.string.protected_disabled_toast, Toast.LENGTH_SHORT).show()
+                    }
+                },
+            )
+        }
+    }
+
+    private fun promptSetPin(onSuccess: () -> Unit) {
+        dialogManager.showPinDialog(getString(R.string.protected_set_pin)) { first ->
+            if (!AllowlistPin.isValidFormat(first)) {
+                Toast.makeText(requireContext(), R.string.protected_pin_invalid, Toast.LENGTH_SHORT).show()
+                return@showPinDialog
+            }
+            dialogManager.showPinDialog(getString(R.string.protected_confirm_pin)) { second ->
+                if (first != second) {
+                    Toast.makeText(requireContext(), R.string.protected_pin_mismatch, Toast.LENGTH_SHORT).show()
+                    return@showPinDialog
+                }
+                viewModel.setAppAllowlistPin(first)
+                prefs.appAllowlistEnabled = true
+                viewModel.unlockAllowlistSession()
+                onSuccess()
+            }
+        }
+    }
+
+    private fun openAllowlistEditor() {
+        try {
+            findNavController().navigate(
+                R.id.appsFragment,
+                androidx.core.os.bundleOf("flag" to Constants.AppDrawerFlag.EditAllowlist.toString())
+            )
+        } catch (_: Exception) {
+            findNavController().navigate(
+                R.id.appListFragment,
+                androidx.core.os.bundleOf("flag" to Constants.AppDrawerFlag.EditAllowlist.toString())
+            )
+        }
     }
 }

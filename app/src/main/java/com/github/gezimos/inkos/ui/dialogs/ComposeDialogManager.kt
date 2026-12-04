@@ -333,6 +333,75 @@ class ComposeDialogManager(val context: Context, val activity: Activity) {
         }
     }
 
+    fun showPinDialog(
+        title: String,
+        onPinEntered: (String) -> Unit
+    ) {
+        sheetHost.show {
+            InputSheet(
+                title = title,
+                initialValue = "",
+                // InputSheet calls onConfirm then onDismiss; dismiss cancels a sync follow-up
+                // show(), so post the callback after the sheet teardown.
+                onConfirm = { pin -> postAfterSheet { onPinEntered(pin) } },
+                onDismiss = { sheetHost.dismiss() },
+                keyboardType = androidx.compose.ui.text.input.KeyboardType.NumberPassword,
+                digitsOnly = true,
+            )
+        }
+    }
+
+    fun showProtectedMenu(
+        onManageApps: () -> Unit,
+        onChangePin: () -> Unit,
+        onDisable: () -> Unit,
+    ) {
+        val options = listOf(
+            context.getString(R.string.protected_manage_apps),
+            context.getString(R.string.protected_change_pin),
+            context.getString(R.string.protected_disable),
+        )
+        sheetHost.show {
+            SingleChoiceSheet(
+                title = context.getString(R.string.protected_entry),
+                options = options,
+                selectedIndex = null,
+                onSelect = { _, index ->
+                    postAfterSheet {
+                        when (index) {
+                            0 -> onManageApps()
+                            1 -> onChangePin()
+                            2 -> onDisable()
+                        }
+                    }
+                },
+                onDismiss = { sheetHost.dismiss() }
+            )
+        }
+    }
+
+    fun showConfirmDialog(
+        title: String,
+        message: String,
+        confirmText: String,
+        onConfirm: () -> Unit,
+    ) {
+        sheetHost.show {
+            ConfirmSheet(
+                title = title,
+                message = message,
+                confirmText = confirmText,
+                cancelText = context.getString(R.string.cancel),
+                onConfirm = { postAfterSheet(onConfirm) },
+                onDismiss = { sheetHost.dismiss() }
+            )
+        }
+    }
+
+    private fun postAfterSheet(block: () -> Unit) {
+        android.os.Handler(android.os.Looper.getMainLooper()).post(block)
+    }
+
     fun showColorPickerDialog(
         context: Context,
         titleResId: Int,

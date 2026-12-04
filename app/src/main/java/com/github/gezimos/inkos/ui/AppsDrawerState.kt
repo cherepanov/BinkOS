@@ -40,11 +40,13 @@ class AppsDrawerState(
     val isHiddenAppsMode = flag == Constants.AppDrawerFlag.HiddenApps
     val isEditFavoritesMode = flag == Constants.AppDrawerFlag.EditFavorites
     val isEditHiddenMode = flag == Constants.AppDrawerFlag.EditHiddenApps
+    val isEditAllowlistMode = flag == Constants.AppDrawerFlag.EditAllowlist
 
     var searchEnabled: Boolean = false
 
     val selectedFavorites: SnapshotStateList<AppListItem> = mutableStateListOf()
     val selectedHidden: SnapshotStateList<AppListItem> = mutableStateListOf()
+    val selectedAllowlist: SnapshotStateList<AppListItem> = mutableStateListOf()
     
     // Done button focus state (DPAD navigation)
     var doneFocused by mutableStateOf(false)

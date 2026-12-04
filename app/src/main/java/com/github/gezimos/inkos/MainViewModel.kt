@@ -1626,6 +1626,37 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         getHiddenApps()
     }
 
+    /** Session unlock for allowlist PIN (Settings / Protected); cleared on home resume. */
+    @Volatile
+    var allowlistSessionUnlocked: Boolean = false
+        private set
+
+    fun unlockAllowlistSession() {
+        allowlistSessionUnlocked = true
+    }
+
+    fun clearAllowlistSession() {
+        allowlistSessionUnlocked = false
+    }
+
+    fun saveEditAllowlist(selected: List<AppListItem>) {
+        prefs.appAllowlist = selected.map { com.github.gezimos.inkos.helper.AllowlistPin.appKey(it) }.toMutableSet()
+        prefs.appAllowlistEnabled = true
+        getAppList(includeHiddenApps = false, flag = null)
+    }
+
+    fun setAppAllowlistPin(pin: String) {
+        val salt = com.github.gezimos.inkos.helper.AllowlistPin.newSalt()
+        prefs.appAllowlistPinSalt = salt
+        prefs.appAllowlistPinHash = com.github.gezimos.inkos.helper.AllowlistPin.hash(pin, salt)
+    }
+
+    fun disableAppAllowlist() {
+        prefs.appAllowlistEnabled = false
+        allowlistSessionUnlocked = false
+        getAppList(includeHiddenApps = false, flag = null)
+    }
+
     fun setShowClock(visibility: Boolean) {
         _homeUiState.value = _homeUiState.value.copy(showClock = visibility)
         prefs.showClock = visibility

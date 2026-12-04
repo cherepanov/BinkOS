@@ -113,7 +113,12 @@ object GestureHelper {
                 fragment?.findNavController()?.navigate(R.id.phoneFragment)
             }
             Action.OpenSettings -> {
-                fragment?.findNavController()?.navigate(R.id.settingsFragment)
+                val home = fragment as? com.github.gezimos.inkos.ui.HomeFragmentCompose
+                if (home != null) {
+                    home.openSettingsWithAuth()
+                } else {
+                    fragment?.findNavController()?.navigate(R.id.settingsFragment)
+                }
             }
             Action.EinkRefresh -> {
                 try {

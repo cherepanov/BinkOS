@@ -5,6 +5,7 @@ import androidx.core.net.toUri
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -192,6 +193,16 @@ fun AppsDrawerLayout(
         )
     }
 
+    if (state.flag == com.github.gezimos.inkos.data.Constants.AppDrawerFlag.EditAllowlist) {
+        OneTimeTooltip(
+            key = "tooltip_edit_allowlist_shown",
+            title = stringResource(R.string.tooltip_edit_allowlist_title),
+            lines = listOf(
+                stringResource(R.string.tooltip_edit_allowlist_line1)
+            )
+        )
+    }
+
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -234,13 +245,19 @@ fun AppsDrawerLayout(
                         verticalArrangement = Arrangement.SpaceBetween,
                         userScrollEnabled = false
                     ) {
-                        if (state.flag == Constants.AppDrawerFlag.SetHomeApp || state.flag == Constants.AppDrawerFlag.HiddenApps || state.flag == Constants.AppDrawerFlag.EditFavorites || state.flag == Constants.AppDrawerFlag.EditHiddenApps) {
+                        if (state.flag == Constants.AppDrawerFlag.SetHomeApp ||
+                            state.flag == Constants.AppDrawerFlag.HiddenApps ||
+                            state.flag == Constants.AppDrawerFlag.EditFavorites ||
+                            state.flag == Constants.AppDrawerFlag.EditHiddenApps ||
+                            state.flag == Constants.AppDrawerFlag.EditAllowlist
+                        ) {
                             item(key = "title") {
                                 val titleText = when (state.flag) {
                                     Constants.AppDrawerFlag.SetHomeApp -> stringResource(R.string.apps_header_select)
                                     Constants.AppDrawerFlag.HiddenApps -> stringResource(R.string.apps_header_hidden)
                                     Constants.AppDrawerFlag.EditFavorites -> stringResource(R.string.apps_header_count_fmt, selectedFavoritesCount, maxFavorites)
                                     Constants.AppDrawerFlag.EditHiddenApps -> stringResource(R.string.apps_header_hidden_count_fmt, selectedFavoritesCount)
+                                    Constants.AppDrawerFlag.EditAllowlist -> stringResource(R.string.apps_header_allowlist_count_fmt, selectedFavoritesCount)
                                     else -> ""
                                 }
 
@@ -248,7 +265,9 @@ fun AppsDrawerLayout(
                                 val titleClickable = onTitleClick != null
                                 // HiddenApps: title-click affordance rendered as an edit icon (no Done button)
                                 val showEditIcon = titleClickable && !hasDone
-                                val isEditTitle = state.flag == Constants.AppDrawerFlag.EditFavorites || state.flag == Constants.AppDrawerFlag.EditHiddenApps
+                                val isEditTitle = state.flag == Constants.AppDrawerFlag.EditFavorites ||
+                                    state.flag == Constants.AppDrawerFlag.EditHiddenApps ||
+                                    state.flag == Constants.AppDrawerFlag.EditAllowlist
                                 val isRightAlignedTitle = uiState.appDrawerAlignment == 2
                                 val titleArrangement = when {
                                     hasDone || showEditIcon -> Arrangement.SpaceBetween
@@ -403,7 +422,7 @@ fun AppsDrawerLayout(
                                 }
                                 val isNewlyInstalled = uiState.newlyInstalledApps.contains(app.activityPackage)
 
-                                val isSelectionMode = state.isEditFavoritesMode || state.isEditHiddenMode
+                                val isSelectionMode = state.isEditFavoritesMode || state.isEditHiddenMode || state.isEditAllowlistMode
                                 val isChecked = if (isSelectionMode) isFavoriteChecked?.invoke(app) ?: false else false
                                 val dimWhenMaxAndUnselected = state.isEditFavoritesMode && selectedFavoritesCount >= maxFavorites && !isChecked
                                 val isDragging = state.isEditFavoritesMode && state.draggingIndex != null && state.selectedFavorites.getOrNull(state.draggingIndex!!)?.let { it.activityPackage == app.activityPackage && it.activityClass == app.activityClass } == true
@@ -1113,7 +1132,7 @@ fun AppItem(
                     }
                     Box(
                         modifier = Modifier
-                            .then(if (!isSelectionMode) Modifier.weight(1f, fill = false) else Modifier)
+                            .weight(1f, fill = isSelectionMode)
                             .then(
                                 if (!isSelectionMode) Modifier.padding(
                                     start = if (uiState.appDrawerAlignment == 2) 14.dp else 0.dp,
@@ -1138,13 +1157,23 @@ fun AppItem(
                                 }
                             }
                     ) {
+                        val focused = isSelected && (isDpadMode || isSelectionMode)
                         Text(
                             text = labelWithCloneIndicator,
                             color = if (isSelected && isDpadMode) invertedHighlightTextColor else textColor,
                             fontSize = uiState.appDrawerSize.sp.scaled(screenScale),
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            fontFamily = appFontFamily
+                            overflow = if (focused) TextOverflow.Visible else TextOverflow.Ellipsis,
+                            softWrap = false,
+                            fontFamily = appFontFamily,
+                            modifier = if (focused) {
+                                Modifier.basicMarquee(
+                                    iterations = Int.MAX_VALUE,
+                                    initialDelayMillis = 2000,
+                                )
+                            } else {
+                                Modifier
+                            }
                         )
                     }
                     // Drawer icon right

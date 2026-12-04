@@ -1972,7 +1972,9 @@ fun InputSheet(
     title: String,
     initialValue: String,
     onConfirm: (String) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    keyboardType: androidx.compose.ui.text.input.KeyboardType = androidx.compose.ui.text.input.KeyboardType.Text,
+    digitsOnly: Boolean = false,
 ) {
     var textValue by remember { mutableStateOf(initialValue) }
 
@@ -1994,11 +1996,14 @@ fun InputSheet(
         SheetTitle(title)
         OutlinedTextField(
             value = textValue,
-            onValueChange = { textValue = it.replace("\n", "") },
+            onValueChange = { raw ->
+                val next = raw.replace("\n", "")
+                textValue = if (digitsOnly) next.filter { it.isDigit() } else next
+            },
             singleLine = true,
             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
             textStyle = SettingsTheme.typography.item.copy(color = Theme.colors.text),
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, keyboardType = keyboardType),
             keyboardActions = KeyboardActions(onDone = { saveAndDismiss() })
         )
         Row(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.End) {
