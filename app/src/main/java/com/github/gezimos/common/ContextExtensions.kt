@@ -109,6 +109,16 @@ fun Context.launchCalendarEvent(eventId: Long) {
 
 fun Context.openDialerApp() {
     try {
+        // Prefer the in-app Compose dialer when launched from the launcher activity.
+        val activity = this as? android.app.Activity
+        if (activity != null) {
+            try {
+                val nav = androidx.navigation.Navigation.findNavController(activity, com.github.gezimos.inkos.R.id.nav_host_fragment)
+                nav.navigate(com.github.gezimos.inkos.R.id.phoneFragment)
+                CrashHandler.logUserAction("Dialer App Launched")
+                return
+            } catch (_: Exception) {}
+        }
         val sendIntent = Intent(Intent.ACTION_DIAL)
         this.startActivity(sendIntent)
     } catch (e: java.lang.Exception) {

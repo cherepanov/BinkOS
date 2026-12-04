@@ -1,0 +1,14 @@
+{
+  "name": "BinkOS",
+  "sourceLanguage": "en",
+  "bundles": [
+    {
+      "id": "strings",
+      "dir": "localization",
+      "source": "en",
+      "locales": {
+        "ru": "ru"
+      }
+    }
+  ]
+}

@@ -20,7 +20,8 @@ object InternalShortcutNames {
             Constants.INKOS_SHORTCUT_SIMPLE_TRAY,
             Constants.INKOS_SHORTCUT_HUB,
             Constants.INKOS_SHORTCUT_RECENTS,
-            Constants.INKOS_SHORTCUT_SETTINGS
+            Constants.INKOS_SHORTCUT_SETTINGS,
+            Constants.INKOS_SHORTCUT_PHONE,
         )
         val id = when {
             packageName == context.packageName -> shortcutId
@@ -36,6 +37,7 @@ object InternalShortcutNames {
                 Constants.INKOS_SHORTCUT_HUB -> context.getString(R.string.shortcut_hub_short)
                 Constants.INKOS_SHORTCUT_RECENTS -> context.getString(R.string.shortcut_recents_short)
                 Constants.INKOS_SHORTCUT_SETTINGS -> context.getString(R.string.inkos_settings)
+                Constants.INKOS_SHORTCUT_PHONE -> context.getString(R.string.shortcut_phone_short)
                 else -> null
             }
         } catch (_: Exception) {

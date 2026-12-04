@@ -214,7 +214,7 @@ class MainActivity : AppCompatActivity() {
      *    --ez skip_onboarding true   清掉首启标记（不再卡在引导）
      *    --ez refresh_eink true      打开界面后强制一次 GC16 全刷
      *    --ei onboarding_page N     仅 dest=onboarding，直接打开第 N 页（0..7，需 confirm_write）
-     *    --es language system|en|zh-CN   仅 dest=language，写语言偏好并重建界面（需 confirm_write）
+     *    --es language system|en|zh-CN|ru   仅 dest=language，写语言偏好并重建界面（需 confirm_write）
      *
      * @return true 表示这条 intent 已被自动化入口处理，调用方不必再走普通分支。
      */
@@ -279,6 +279,46 @@ class MainActivity : AppCompatActivity() {
             .put("exclusionHeight", com.github.gezimos.inkos.ui.compose.GestureHelper.exclusionHeight)
             .put("notifListener", isNotificationServiceEnabled())
             .toString()
+    }
+
+    /** Open the in-app dialer for ACTION_DIAL / tel: VIEW intents. */
+    private fun handleDialIntent(intent: Intent?): Boolean {
+        intent ?: return false
+        val action = intent.action ?: return false
+        val isDial = action == Intent.ACTION_DIAL ||
+            action == Intent.ACTION_CALL_BUTTON ||
+            action == Constants.ACTION_OPEN_PHONE ||
+            (action == Intent.ACTION_VIEW && intent.data?.scheme == "tel") ||
+            action == Intent.ACTION_CALL
+        if (!isDial) return false
+        if (!::navController.isInitialized) return false
+        val number = intent.data?.schemeSpecificPart?.takeIf { it.isNotBlank() }
+            ?: intent.getStringExtra(Intent.EXTRA_PHONE_NUMBER)?.takeIf { it.isNotBlank() }
+        try {
+            if (number != null) {
+                navController.navigate(
+                    R.id.phoneFragment,
+                    androidx.core.os.bundleOf("number" to number)
+                )
+            } else {
+                navController.navigate(R.id.phoneFragment)
+            }
+        } catch (_: Exception) {
+            return false
+        }
+        return true
+    }
+
+    fun openEmbeddedPhone(number: String? = null) {
+        if (!::navController.isInitialized) return
+        try {
+            if (navController.currentDestination?.id == R.id.phoneFragment) return
+            if (number != null) {
+                navController.navigate(R.id.phoneFragment, androidx.core.os.bundleOf("number" to number))
+            } else {
+                navController.navigate(R.id.phoneFragment)
+            }
+        } catch (_: Exception) {}
     }
 
     private fun handleAutomationIntent(intent: Intent?): Boolean {
@@ -390,6 +430,7 @@ class MainActivity : AppCompatActivity() {
             "tray" -> navController.navigate(R.id.simpleTrayFragment)
             "hub" -> navController.navigate(R.id.hubFragment)
             "letters" -> navController.navigate(R.id.lettersFragment)
+            "phone" -> navController.navigate(R.id.phoneFragment)
             "settings" -> navController.navigate(R.id.settingsFragment)
             "lookfeel", "fonts", "gestures", "notifsettings", "advanced", "drawersettings", "about" -> {
                 val route = when (request.dest) {
@@ -661,6 +702,11 @@ class MainActivity : AppCompatActivity() {
                 true
             }
 
+            KeyEvent.KEYCODE_CALL -> {
+                openEmbeddedPhone()
+                true
+            }
+
             KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN -> {
                 return super.onKeyDown(keyCode, event)
             }
@@ -768,6 +814,7 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         if (handleAutomationIntent(intent)) return
+        if (handleDialIntent(intent)) return
         if (isOnboarding()) return
         if (intent.getBooleanExtra("OPEN_SIMPLE_TRAY", false)) {
             navigateToSimpleTray()
@@ -797,6 +844,10 @@ class MainActivity : AppCompatActivity() {
             }
             Constants.ACTION_OPEN_SETTINGS -> {
                 try { navController.navigate(R.id.settingsFragment) } catch (_: Exception) {}
+                return
+            }
+            Constants.ACTION_OPEN_PHONE -> {
+                openEmbeddedPhone()
                 return
             }
         }
@@ -863,6 +914,7 @@ class MainActivity : AppCompatActivity() {
         R.id.recentsFragment -> Constants.Action.OpenRecentsScreen
         R.id.simpleTrayFragment -> Constants.Action.OpenSimpleTray
         R.id.hubFragment -> Constants.Action.OpenHub
+        R.id.phoneFragment -> Constants.Action.OpenPhone
         R.id.settingsFragment -> Constants.Action.OpenSettings
         else -> null
     }
@@ -1080,6 +1132,7 @@ class MainActivity : AppCompatActivity() {
         // 仅在首次创建时消费，避免 Activity 重建（如切换语言）时重复执行
         if (savedInstanceState == null) {
             handleAutomationIntent(intent)
+            handleDialIntent(intent)
         }
 
         try {

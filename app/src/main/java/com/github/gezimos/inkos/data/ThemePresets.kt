@@ -40,7 +40,7 @@ data class ThemePreset(
     val quoteText: String? = null,         // null = don't change
     val homeAppsNum: Int = 15,
     val homePagesNum: Int = 3,
-    val showNotificationCount: Boolean = true, // default matches prefs default
+    val showNotificationCount: Boolean = true,
     val homeAppsYOffset: Int = 0,
     val topWidgetMargin: Int? = null,    // null = device default (from dimen resource)
     val bottomWidgetMargin: Int? = null, // null = device default (from dimen resource)
@@ -63,12 +63,20 @@ object ThemePresets {
             quoteText = "Keep it simple.",
             homeAlignment = 0,
             clockAlignment = 0,
-            dateAlignment = 0,
+            dateAlignment = 2,
             clockStyle = 0,
-            appSize = 32,
-            appDrawerSize = 30,
-            homeAppsNum = 15,
-            homePagesNum = 3,
+            textIslandsShape = 1,
+            bottomWidgetType = "disabled",
+            showDate = false,
+            showDateBatteryCombo = true,
+            showNotificationCount = false,
+            smallCapsApps = true,
+            appSize = 27,
+            appDrawerSize = 25,
+            appGap = 3,
+            appDrawerGap = 6,
+            homeAppsNum = 6,
+            homePagesNum = 2,
         ),
         // 2. Haze
         ThemePreset(

@@ -145,6 +145,8 @@ class AutomationContractTest {
             "confirm_write" to true).language)
         assertEquals("zh-CN", accepted("dest" to "language", "language" to "zh_cn",
             "confirm_write" to true).language)
+        assertEquals("ru", accepted("dest" to "language", "language" to "russian",
+            "confirm_write" to true).language)
     }
     @Test fun backupNeedsConfirmationAndRestoreNeedsTwoGatesPlusPath() {
         rejected("dest" to "backup")

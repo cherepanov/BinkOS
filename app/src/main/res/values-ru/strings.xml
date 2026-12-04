@@ -1,0 +1,1205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Static shortcut labels -->
+    <string name="shortcut_app_drawer_short">Панель приложений</string>
+    <string name="shortcut_letters_short">Письма</string>
+    <string name="shortcut_simple_tray_short">Простой поднос</string>
+    <string name="shortcut_hub_short">хаб</string>
+    <string name="shortcut_recents_short">Недавние</string>
+    <string name="shortcut_settings_short">Настройки операционной системы Bink</string>
+    <string name="shortcut_phone_short">Телефон</string>
+    <string name="shortcut_tab_apps">Приложения</string>
+    <string name="shortcut_tab_pinned">Приколот</string>
+
+    <!-- Common labels -->
+    <string name="cancel">Отменить</string>
+    <string name="open">Открыть</string>
+    <string name="browse">Просматривать</string>
+    <string name="delete">Удалить</string>
+    <string name="hide">Скрыть</string>
+    <string name="unhide">Скрыть</string>
+    <string name="show">Показать</string>
+    <string name="lock">Замок</string>
+    <string name="unlock">Разблокируйте</string>
+    <string name="rename">Переименовать</string>
+    <string name="info">Информация</string>
+    <string name="okay">Хорошо</string>
+    <string name="enabled">Включено</string>
+    <string name="disabled">Инвалид</string>
+    <string name="reset">Сбросить</string>
+    <string name="done">Готово</string>
+    <string name="search">Поиск</string>
+    <string name="left">Слева</string>
+    <string name="center">Центр</string>
+    <string name="right">Правильно</string>
+    <string name="top">Вверх</string>
+    <string name="bottom">Нижняя часть</string>
+    <string name="off">Выключено</string>
+    <string name="dark">Темный</string>
+    <string name="light">Свет</string>
+    <string name="system_default">система</string>
+    <string name="select_app">Выберите приложение</string>
+    <string name="brightness">Яркость</string>
+    <string name="customizations">Кастомизации</string>
+
+    <!-- Buttons -->
+    <string name="btn_save">Сохранить</string>
+    <string name="btn_ok">ХОРОШО</string>
+    <string name="btn_copy">Копировать</string>
+    <string name="select_all">Выберите все</string>
+    <string name="deselect_all">Отменить выбор всех</string>
+    <string name="btn_paste">Паста</string>
+    <string name="btn_back">Назад</string>
+    <string name="btn_back_arrow">← Назад</string>
+    <string name="btn_back_upper">НАЗАД</string>
+    <string name="btn_skip">ПРОПУСТИТЬ</string>
+    <string name="btn_select">ВЫБЕРИТЕ</string>
+    <string name="btn_next">СЛЕДУЮЩИЙ</string>
+    <string name="btn_finish">ЗАКОНЧИТЬ</string>
+    <string name="choose_app">ВЫБЕРИТЕ ПРИЛОЖЕНИЕ</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_charging">Зарядка</string>
+    <string name="cd_notifications">Уведомления</string>
+    <string name="cd_previous_event">Предыдущее событие</string>
+    <string name="cd_next_event">Следующее событие</string>
+    <string name="cd_left_shortcut">Левый ярлык</string>
+    <string name="cd_right_shortcut">Правильное сочетание клавиш</string>
+    <string name="cd_decrease">Уменьшить</string>
+    <string name="cd_increase">Увеличить</string>
+    <string name="cd_delete_font">Удалить шрифт</string>
+    <string name="cd_font_license">Лицензия на шрифты</string>
+    <string name="cd_remove">Удалить</string>
+    <string name="cd_add">Добавить</string>
+    <string name="cd_dismiss">Отклонить</string>
+
+    <!-- Tab labels -->
+    <string name="tab_style">Стиль</string>
+    <string name="tab_function">Функция</string>
+    <string name="tab_gestures">Жесты</string>
+    <string name="tab_theme">Тема</string>
+    <string name="tab_alignment">Выравнивание</string>
+    <string name="tab_islands_corners">Острова/уголки</string>
+    <string name="tab_icons">иконы</string>
+    <string name="tab_notifications">Уведомления</string>
+    <string name="tab_search">Поиск</string>
+    <string name="tab_filtering">Фильтрация</string>
+    <string name="tab_fonts">Шрифты</string>
+    <string name="tab_custom">Обычай</string>
+
+    <!-- Settings navigation -->
+    <string name="settings_name">Настройки</string>
+    <string name="settings_home_title">Главная</string>
+    <string name="settings_look_feel_title">Выгляди и почувствуй</string>
+    <string name="settings_gestures_title">Жесты</string>
+    <string name="settings_hidden_apps_title">Скрытые приложения</string>
+    <string name="settings_advanced_title">Продвинутый</string>
+    <string name="settings_exit_inkos_title">Выйдите из операционной системы Bink</string>
+    <string name="fonts_settings_title">Типография</string>
+    <string name="look_feel_settings_title">Внешний вид</string>
+    <string name="gestures_settings_title">Жесты</string>
+    <string name="notification_section">Уведомления</string>
+    <string name="notification_home">Главная Уведомления</string>
+
+    <!-- Settings section titles -->
+    <string name="home_management">Управление домом и приложениями</string>
+    <string name="home_widgets">Главная Виджеты</string>
+    <string name="top_widgets">Лучшие виджеты</string>
+    <string name="clock_section">Часы</string>
+    <string name="date_row_section">Строка дат</string>
+    <string name="bottom_widgets">Нижние виджеты</string>
+    <string name="layout_positioning">Макет и позиционирование</string>
+    <string name="visibility_display">Видимость и отображение</string>
+    <string name="element_colors">Цвета</string>
+    <string name="community">Сообщество</string>
+    <string name="about">О нас</string>
+    <string name="desc_about">Кредиты и поддержка</string>
+    <string name="tooltip_pinch_settings">Зажмите пустые области, чтобы открыть быстрое меню</string>
+    <string name="extra_features">Дополнения</string>
+    <string name="eink_refresh_section">Обновление электронных чернил</string>
+    <string name="keys_section">Ключи</string>
+    <string name="page_keys_title">Клавиши страниц</string>
+    <string name="page_keys_value">Набор</string>
+    <string name="page_keys_up">Предыдущая страница</string>
+    <string name="page_keys_down">Следующая страница</string>
+    <string name="desc_page_key_reset">Очистить все пользовательские клавиши</string>
+    <string name="icons_buttons">Иконки и кнопки</string>
+    <string name="text_islands_section">Текстовые острова</string>
+    <string name="system_section">система</string>
+    <string name="other_functions">Другие функции</string>
+
+    <!-- Edit mode -->
+    <string name="edit_mode">Режим редактирования</string>
+    <string name="exit_edit_mode">Выйти из режима редактирования</string>
+
+    <!-- Home settings -->
+    <string name="home_apps">Избранное</string>
+    <string name="apps_on_home_screen">Количество избранных</string>
+    <string name="pages_on_home_screen">Количество страниц</string>
+    <string name="enable_home_pager">Включить индикаторы страницы</string>
+    <string name="home_page_reset">Сброс домашней страницы</string>
+    <string name="lock_home_apps">Заблокировать избранное</string>
+    <string name="lock_settings">Настройки блокировки</string>
+    <string name="longpress_app_info">Длительное нажатие для получения информации о приложении</string>
+    <string name="extend_home_apps_area">Расширить кликабельную область</string>
+    <string name="home_alignment">Выравнивание дома</string>
+    <string name="home_apps_alignment">Выравнивание избранного</string>
+    <string name="home_clock_alignment">Выравнивание часов</string>
+    <string name="home_date_alignment">Выравнивание дат</string>
+    <string name="home_quote_alignment">Согласование цитат</string>
+    <string name="app_size_gap">Размер/зазор приложения</string>
+    <string name="nr_apps_pages">Количество приложений/страниц</string>
+    <string name="margin_offset">Маржа/смещение</string>
+
+    <!-- Clock -->
+    <string name="show_clock">Показать часы</string>
+    <string name="clock_format">Формат часов</string>
+    <string name="clock_style">Стиль часов</string>
+    <string name="show_am_pm">Показать утреннее и вечернее время</string>
+    <string name="dual_clocks">Двойные часы</string>
+    <string name="second_clock_offset">Смещение второго тактового сигнала</string>
+
+    <!-- Date row -->
+    <string name="date_format">Формат даты</string>
+    <string name="show_date">Дата</string>
+    <string name="show_date_battery_combo">Дата и аккумулятор</string>
+    <string name="show_battery">Показать батарею</string>
+    <string name="show_notification_count">Показать количество уведомлений</string>
+
+    <!-- Bottom widgets -->
+    <string name="bottom_widget">Нижний виджет</string>
+    <string name="bottom_widget_disabled">Инвалид</string>
+    <string name="bottom_widget_quote">Цитата</string>
+    <string name="bottom_widget_events">События</string>
+    <string name="bottom_widget_android">Виджет для Android</string>
+    <string name="bottom_widget_shortcuts">Сочетание клавиш</string>
+    <string name="bottom_widget_total_usage">Общее использование</string>
+    <string name="bottom_widget_page_dots">Точки на странице</string>
+    <string name="show_quote">Показать цитату</string>
+    <string name="show_audio_widget">Показать виджет «Аудио»</string>
+    <string name="show_android_widget">Показать виджет Android</string>
+    <string name="quote_text">Текст цитаты</string>
+    <string name="shortcut_left_icon">Левый значок</string>
+    <string name="shortcut_left_action">Левое действие</string>
+    <string name="shortcut_right_icon">Правый значок</string>
+    <string name="shortcut_right_action">Правильное действие</string>
+    <string name="hide_outline">Скрыть контур</string>
+
+    <!-- Android widget -->
+    <string name="android_widget_height">Высота виджета</string>
+    <string name="android_widget_margin_start">Левое поле</string>
+    <string name="android_widget_margin_end">Правое поле</string>
+    <string name="android_widget_alignment">выравнивание виджетов</string>
+    <string name="choose_android_widget">Выберите виджет</string>
+    <string name="remove_android_widget">Удалить виджет</string>
+    <string name="loading_generic">Загрузка...</string>
+    <string name="loading_widget">Загрузка виджета...</string>
+
+    <!-- Calendar events -->
+    <string name="events_grant_permission">Предоставить разрешение</string>
+    <string name="events_grant_permission_subtitle">Для доступа к событиям календаря</string>
+    <string name="events_choose_calendar">Выберите календарь</string>
+    <string name="events_all_calendars">Все календари</string>
+    <string name="events_no_calendar">Календарь не выбран</string>
+    <string name="events_no_events">Нет предстоящих событий</string>
+    <string name="events_filter">Фильтр</string>
+    <string name="events_filter_24h">24 часа</string>
+    <string name="events_filter_1week">1 неделя</string>
+    <string name="events_filter_2weeks">2 недели</string>
+    <string name="events_filter_1month">1 месяц</string>
+
+    <!-- Notifications -->
+    <string name="show_notification_badge">Значок уведомления</string>
+    <string name="label_notifications">Уведомления о марки</string>
+    <string name="badge_indicator">Индикатор бейджа</string>
+    <string name="badge_character_limit">Ограничение количества символов</string>
+    <string name="show_media_playing_indicator">Воспроизведение мультимедиа Asterisk</string>
+    <string name="show_media_playing_name">Имя проигрывателя мультимедиа</string>
+    <string name="show_sender_name">Имя отправителя</string>
+    <string name="show_conversation_group_name">Название группы</string>
+    <string name="show_message">Послание</string>
+    <string name="clear_conversation_on_app_open">Очистить при открытии приложения</string>
+    <string name="letters_window">Письма</string>
+    <string name="letters_allowlist">Список разрешенных писем</string>
+    <string name="push_notifications">Включить уведомления</string>
+    <string name="chat_notifications_section">Уведомления чата</string>
+    <string name="home_notifications_allowlist">Главная Список разрешенных уведомлений</string>
+    <string name="notification_permission_enabled">Доступ к уведомлениям на</string>
+    <string name="notifications_per_page">Уведомления на страницу</string>
+    <string name="enable_bottom_navigation">Включить нижнюю навигацию</string>
+    <string name="no_notifications">Уведомления отсутствуют</string>
+    <string name="letters_screen_title">Письма</string>
+    <string name="simple_tray_title">Простой поднос</string>
+    <string name="simple_tray_allowlist">Простой список разрешенных лотков</string>
+    <string name="simple_tray_apps">Простые приложения Tray</string>
+    <string name="hub_allowlist">Список разрешенных хабов</string>
+    <string name="hub_apps">Приложения Hub</string>
+    <string name="advanced_section">Продвинутый</string>
+    <string name="call_status_ongoing">Постоянный звонок</string>
+    <string name="call_status_calling">Звоню...</string>
+    <string name="call_status_missed">Пропущенный звонок</string>
+    <string name="phone_title">Телефон</string>
+    <string name="phone_tab_dialer">Клавиатура</string>
+    <string name="phone_tab_contacts">Контакты</string>
+    <string name="phone_tab_recents">Недавние</string>
+    <string name="phone_call">Вызов</string>
+    <string name="phone_backspace">Удалить</string>
+    <string name="phone_default_dialer_hint">Для экрана звонка сделайте Bink OS приложением телефона по умолчанию.</string>
+    <string name="phone_make_default">Сделать по умолчанию</string>
+    <string name="phone_no_contacts">Нет контактов с номерами</string>
+    <string name="phone_no_recents">Нет недавних вызовов</string>
+    <string name="phone_grant_call_log">Разрешить журнал вызовов</string>
+    <string name="phone_loading">Загрузка…</string>
+    <string name="phone_show_missed">Только пропущенные</string>
+    <string name="phone_show_all_calls">Все вызовы</string>
+    <string name="phone_unknown">Неизвестно</string>
+    <string name="phone_call_incoming">Входящий</string>
+    <string name="phone_call_outgoing">Исходящий</string>
+    <string name="phone_call_missed">Пропущенный</string>
+    <string name="phone_call_rejected">Отклонён</string>
+    <string name="phone_call_other">Вызов</string>
+    <string name="phone_call_channel">Звонки</string>
+    <string name="phone_incoming_call">Входящий вызов</string>
+    <string name="phone_call_waiting">Ожидание вызова</string>
+    <string name="phone_answer">Ответить</string>
+    <string name="phone_decline">Отклонить</string>
+    <string name="phone_hang_up">Завершить</string>
+    <string name="phone_mute">Без звука</string>
+    <string name="phone_unmute">Со звуком</string>
+    <string name="phone_speaker">Громкая связь</string>
+    <string name="phone_earpiece">Динамик</string>
+    <string name="phone_hold">Удержать</string>
+    <string name="phone_resume">Продолжить</string>
+    <string name="phone_swap">Переключить</string>
+    <string name="phone_merge">Объединить</string>
+    <string name="phone_on_hold">На удержании</string>
+    <string name="phone_minutes_fmt">%1$d мин</string>
+    <string name="phone_call_ended">Вызов завершён</string>
+    <string name="phone_select_sim">Выбор SIM</string>
+    <string name="phone_no_active_call">Нет активного вызова</string>
+    <string name="notif_fallback_message">Новое сообщение</string>
+    <string name="notif_fallback_email">Новое электронное письмо</string>
+    <string name="notif_fallback_alarm">Тревога</string>
+    <string name="notif_fallback_reminder">Напоминание</string>
+    <string name="notif_fallback_event">Событие</string>
+    <string name="notif_fallback_promo">Акция</string>
+    <string name="notif_fallback_transport">Воспроизведение мультимедиа</string>
+    <string name="notif_fallback_system">Системное уведомление</string>
+    <string name="notif_fallback_service">Уведомление об обслуживании</string>
+    <string name="notif_fallback_error">Ошибка</string>
+    <string name="notif_fallback_progress">Обновленная информация о ходе</string>
+    <string name="notif_fallback_social">Обновление в социальных сетях</string>
+    <string name="notif_fallback_status">Обновление статуса</string>
+    <string name="notif_fallback_recommendation">Рекомендация</string>
+    <string name="hide_system_notification">Скрыть системное уведомление</string>
+
+    <!-- App drawer -->
+    <string name="app_drawer">Панель приложений</string>
+    <string name="app_drawer_alignment">Выравнивание</string>
+    <string name="az_filter">Фильтр AZ</string>
+    <string name="filtering">Фильтрация</string>
+    <string name="show_icons">Показать значки</string>
+    <string name="sort_order">Порядок сортировки</string>
+    <string name="hide_home_apps">Скрыть избранное</string>
+    <string name="search_hidden_apps">Поиск скрытых приложений</string>
+
+    <!-- Search -->
+    <string name="search_everything">Искать все</string>
+    <string name="search_contacts">Поиск контактов</string>
+    <string name="search_web">Поиск в Интернете</string>
+    <string name="search_settings">Настройки поиска</string>
+    <string name="search_music">Поиск музыки</string>
+    <string name="search_files">Поиск файлов</string>
+    <string name="search_folders">Папки поиска</string>
+    <string name="search_folders_add">Добавить</string>
+    <string name="auto_show_keyboard">Клавиатура автоматического отображения</string>
+    <string name="auto_launch_result">Результат автоматического запуска</string>
+    <string name="contacts_to_show">Контакты для показа</string>
+    <string name="no_folders_selected">Папки не выбраны</string>
+
+    <!-- Fonts -->
+    <string name="settings_font_section">Шрифт настроек</string>
+    <string name="settings_font_hoog">Hoog</string>
+    <string name="apps_font">Шрифт приложений</string>
+    <string name="clock_font">Шрифт часов</string>
+    <string name="date_font">Шрифт даты</string>
+    <string name="quote_font">Шрифт цитаты</string>
+    <string name="letters_font">Шрифт букв</string>
+    <string name="universal_custom_font">Универсальный шрифт</string>
+    <string name="universal_font_toggle">Используйте один шрифт везде</string>
+    <string name="universal_font_choose">Шрифт</string>
+    <string name="app_notification_font">Шрифт уведомлений на этикетках</string>
+    <string name="label_notifications_font">Шрифт уведомлений на этикетках</string>
+    <string name="label_notifications_size">Размер уведомлений на этикетках</string>
+    <string name="title_label">Заголовок</string>
+    <string name="title_font">Шрифт заголовка</string>
+    <string name="title_size">Размер заголовка</string>
+    <string name="body_font">Шрифт тела</string>
+    <string name="body_text_size">Размер основного текста</string>
+    <string name="home_fonts">Шрифты для дома</string>
+    <string name="reset_all">Сбросить все</string>
+    <string name="add_custom_font">Добавить собственный шрифт...</string>
+    <string name="custom_fonts">Настраиваемые шрифты</string>
+    <string name="no_custom_fonts">Нет пользовательских шрифтов</string>
+    <string name="confirm_delete_font">Подтвердить удаление</string>
+
+    <!-- Sizes -->
+    <string name="app_text_size">Размер приложения</string>
+    <string name="clock_text_size">Размер часов</string>
+    <string name="date_text_size">Размер даты</string>
+    <string name="quote_text_size">Размер цитаты</string>
+    <string name="settings_text_size">Настройки Размер текста</string>
+    <string name="app_drawer_size">Размер ящика приложения</string>
+    <string name="app_padding_size">Разрыв между приложениями</string>
+    <string name="icon_size">Размер значка</string>
+    <string name="widget_size">Размер виджета Android</string>
+    <string name="home_apps_y_offset">Избранное смещение по оси</string>
+    <string name="top_widget_margin">Верхнее поле виджета</string>
+    <string name="bottom_widget_margin">Нижнее поле виджета</string>
+
+    <!-- App name display -->
+    <string name="app_name_mode">Тип имени приложения</string>
+    <string name="app_name_mode_normal">Как есть</string>
+    <string name="app_name_mode_all_caps">ПРОПИСНЫЕ</string>
+    <string name="small_caps_apps">строчные</string>
+
+    <!-- Look &amp; Feel -->
+    <string name="themes">Предустановки тем</string>
+    <string name="custom_theme">Обычай</string>
+    <string name="theme_mode">Тематический режим</string>
+    <string name="choose_wallpaper_picker">Выберите средство выбора обоев</string>
+    <string name="background_color">Справочная информация</string>
+    <string name="text_color">Цвет текста</string>
+    <string name="battery_color">Аккумулятор</string>
+    <string name="button_corners">Углы острова Баттон</string>
+    <string name="text_islands">Включить текстовые острова</string>
+    <string name="invert_islands">Инвертные острова</string>
+    <string name="show_status_bar">Показать строку состояния</string>
+    <string name="show_navigation_bar">Показать жест и панель навигации</string>
+    <string name="vibration_feedback">Виброобратная связь</string>
+    <string name="vibration_strength">Сила вибрации</string>
+
+    <!-- Gestures -->
+    <string name="tap_click_actions">Нажмите/нажмите</string>
+    <string name="double_tap">Двойное нажатие</string>
+    <string name="clock_click_app">Нажмите «Часы»</string>
+    <string name="date_click_app">Нажмите на дату</string>
+    <string name="quote_click_app">Нажмите на цитату</string>
+    <string name="edit_gestures_settings_toast">Редактирование действий и жестов в настройках и жестах</string>
+    <string name="swipe_movement">Сочетания клавиш для длинных прокруток</string>
+    <string name="swipe_left_app">Проведите пальцем влево</string>
+    <string name="swipe_right_app">Проведите пальцем вправо</string>
+    <string name="swipe_up_app">Проведите пальцем вверх</string>
+    <string name="swipe_down_app">Проведите пальцем вниз</string>
+    <string name="swipe_threshold_ratios">Коэффициенты пороговых значений свайпов</string>
+    <string name="short_swipe_ratio">Коэффициент коротких свайпов</string>
+    <string name="long_swipe_ratio">Коэффициент длинных смахиваний</string>
+    <string name="swipe_ratio_display_format">%1$.2fx</string>
+    <string name="swipe_ratio_dialog_hint">Введите соотношение между %1$.2f× и %2$.2f×</string>
+    <string name="swipe_ratio_value_label">Соотношение</string>
+    <string name="edge_swipe_back">Проведите пальцем по краю назад</string>
+    <string name="use_volume_keys_for_pages">Навигация по клавишам громкости</string>
+    <string name="page_up_key">Ключ предыдущей страницы</string>
+    <string name="page_down_key">Ключ следующей страницы</string>
+    <string name="desc_page_keys">Настройка клавиш «поворот страницы»</string>
+    <string name="page_key_capture_title">Выберите ключ</string>
+    <string name="page_key_capture_hint">Нажмите клавишу для привязки. Нажмите «Назад» для отмены.</string>
+    <string name="page_key_blocked">%1$s — это ключ активации или возврата. Его использование для пейджинга может привести к поломке интерфейса.</string>
+    <string name="page_key_confirm_shared">У %1$s уже есть другое задание. Нажмите на нее еще раз для подтверждения.</string>
+    <string name="page_key_reset">Сбросить клавиши страницы</string>
+    <string name="page_key_none">Нет</string>
+    <string name="page_key_more">%1$s (+ещё %2$d)</string>
+    <string name="page_key_page_up">Страница вверх</string>
+    <string name="page_key_page_down">Страница вниз</string>
+    <string name="page_key_volume_up">Увеличение громкости</string>
+    <string name="page_key_volume_down">Уменьшить громкость</string>
+    <string name="page_key_dpad_up">Вверх</string>
+    <string name="page_key_dpad_down">Вниз</string>
+    <string name="page_key_dpad_left">Слева</string>
+    <string name="page_key_dpad_right">Правильно</string>
+    <string name="page_key_center">Центр</string>
+    <string name="page_key_enter">Введите</string>
+    <string name="page_key_back">Назад</string>
+    <string name="page_key_escape">Побег</string>
+    <string name="page_key_home">Главная</string>
+    <string name="page_key_menu">Меню</string>
+    <string name="page_key_delete">Удалить</string>
+    <string name="page_key_media_play_pause">Воспроизведение/пауза</string>
+    <string name="page_key_media_next">Следующий трек</string>
+    <string name="page_key_media_previous">Предыдущий трек</string>
+    <string name="page_key_bookmark">Закладка</string>
+    <string name="page_key_star">Звезда (*)</string>
+    <string name="page_key_pound">Фунт (#)</string>
+    <string name="page_key_num_0">Ключ 0</string>
+    <string name="page_key_num_1">Ключ 1</string>
+    <string name="page_key_num_2">Ключ 2</string>
+    <string name="page_key_num_3">Ключ 3</string>
+    <string name="page_key_num_4">Ключ 4</string>
+    <string name="page_key_num_5">Ключ 5</string>
+    <string name="page_key_num_6">Ключ 6</string>
+    <string name="page_key_num_7">Ключ 7</string>
+    <string name="page_key_num_8">Ключ 8</string>
+    <string name="page_key_num_9">Ключ 9</string>
+
+    <!-- Gesture actions -->
+    <string name="open_app">Приложения</string>
+    <string name="gesture_tab_inkos">Операционная система Bink</string>
+    <string name="gesture_tab_system">система</string>
+    <string name="private_space">Частные пространства</string>
+    <string name="next_page">Перейти на следующую страницу</string>
+    <string name="previous_page">Перейти на предыдущую страницу</string>
+    <string name="eink_auto_refresh">Автоматическое обновление электронных чернил</string>
+    <string name="eink_auto_mode">Режим электронных чернил</string>
+    <string name="eink_refresh">Обновление электронных чернил</string>
+    <string name="lock_screen">Экран блокировки</string>
+    <string name="show_recents">Показать недавние</string>
+    <string name="quick_settings">Быстрые настройки</string>
+    <string name="power_dialog">Диалоговое окно питания</string>
+    <string name="open_quick_settings">Откройте «Быстрые настройки»</string>
+    <string name="open_power_dialog">Открыть диалоговое окно питания</string>
+    <string name="open_tools">Открытые инструменты</string>
+    <string name="open_clock">Открытые часы</string>
+
+    <!-- Advanced settings -->
+    <string name="advanced_settings_title">Продвинутый</string>
+    <string name="app_version">Версия приложения</string>
+    <string name="advanced_settings_set_as_default_launcher">Установить в качестве лаунчера по умолчанию</string>
+    <string name="advanced_settings_change_default_launcher">Изменить панель запуска по умолчанию</string>
+    <string name="advanced_settings_restart_title">Перезапустите лаунчер</string>
+    <string name="restart_launcher">Перезапустите лаунчер</string>
+    <string name="advanced_settings_backup_restore_title">Резервное копирование/восстановление</string>
+    <string name="backup_all_data">Резервное копирование всех данных</string>
+    <string name="backup_theme">Тема резервного копирования</string>
+    <string name="advanced_settings_backup_restore_restore">Восстановить</string>
+    <string name="advanced_settings_backup_restore_clear_title">Очистить настройки</string>
+    <string name="advanced_settings_backup_restore_clear_description">Вы уверены, что хотите это сделать?</string>
+    <string name="advanced_settings_backup_restore_clear_yes">Да</string>
+    <string name="advanced_settings_backup_restore_clear_no">Нет</string>
+    <string name="advanced_settings_share_application_description">Повысьте свой опыт с помощью %1$s!</string>
+    <string name="advanced_settings_share_application_description_addon">Загрузите его прямо сейчас на %1$s и узнайте, о чем все говорят! %2$s\n</string>
+    <string name="auto_eink_refresh">Автоматическое обновление электронных чернил</string>
+    <string name="auto_refresh_home_only">Автоматическое обновление только дома</string>
+    <string name="eink_refresh_delay">Задержка обновления электронных чернил</string>
+    <string name="ui_scale">Масштаб UI</string>
+    <string name="onboarding">Адаптация</string>
+    <string name="guide">путеводитель</string>
+    <string name="report_issues">Сообщить о проблемах</string>
+    <string name="reddit_inkos">Reddit — r/inkos</string>
+    <string name="font_license_ofl">Лицензия на шрифты (OFL)</string>
+    <string name="credits">Кредиты</string>
+
+    <!-- App shortcuts -->
+    <string name="app_shortcuts">Сочетания клавиш приложений</string>
+    <string name="shortcuts_selected">Выбрано %1$d</string>
+    <string name="no_app_shortcuts">Нет доступных сочетаний клавиш для приложений</string>
+    <string name="no_inkos_shortcuts">Нет сочетаний клавиш Bink OS</string>
+    <string name="no_pinned_shortcuts">Нет встроенных сочетаний клавиш. Закрепленные сочетания клавиш можно создавать в браузерах (например, chrome/firefox/brave) или в других приложениях, таких как Activity launcher.</string>
+    <string name="system_shortcuts_search_hint">Системные сочетания клавиш теперь доступны через поиск. Включите поиск по настройкам в панели приложений//Настройки поиска.</string>
+    <string name="shortcut_icon">Значок ярлыка</string>
+
+    <!-- Favorites -->
+    <string name="favorite_apps">Избранное</string>
+    <string name="reorder_apps">Повторный заказ приложений</string>
+    <string name="edit_favorites">Редактирование избранного</string>
+    <string name="max_favorites_reached">Достигнуто максимум %d избранных</string>
+
+    <!-- Separators -->
+    <string name="separator_empty">Пустое пространство</string>
+    <string name="separator_em_dash">Эм Дэш —</string>
+    <string name="separator_dots">Точки ···</string>
+
+    <!-- Context menu -->
+    <string name="unpin_shortcut">Отсоединить ярлык</string>
+    <string name="uninstall">Удалить</string>
+    <string name="app_info">Информация о приложении</string>
+
+    <!-- Format strings (edit mode sliders) -->
+    <string name="widget_height_fmt">Высота виджета: %1$ddp</string>
+    <string name="left_margin_fmt">Левое поле: %1$d%%</string>
+    <string name="right_margin_fmt">Правое поле: %1$d%%</string>
+    <string name="top_margin_fmt">Верхняя маржа виджета: %1$d</string>
+    <string name="bottom_margin_fmt">Нижнее поле виджета: %1$d</string>
+    <string name="y_offset_fmt">Смещение по оси Y в избранном: %1$d</string>
+    <string name="app_text_size_fmt">Размер текста приложения: %1$d</string>
+    <string name="app_gap_fmt">Пробел в приложениях: %1$d</string>
+    <string name="num_home_apps_fmt">Количество избранных: %1$d</string>
+    <string name="num_pages_fmt">Количество страниц: %1$d</string>
+    <string name="drawer_size_fmt">Размер приложения: %1$d</string>
+    <string name="drawer_gap_fmt">Пробел в приложениях: %1$d</string>
+    <string name="hidden_count_fmt">%1$d скрыто</string>
+    <string name="selected_count_fmt">Выбрано %1$d</string>
+
+    <!-- Option values -->
+    <string name="option_default">По умолчанию</string>
+    <string name="option_box_solid">Коробка твердая</string>
+    <string name="option_box_outline">Контур коробки</string>
+    <string name="option_flip">кувырок</string>
+    <string name="option_round">Круглый</string>
+    <string name="option_analog">Аналоговый</string>
+    <string name="option_split">Сплит</string>
+    <string name="option_horizontal">По горизонтали</string>
+    <string name="option_stacked">Сложенный</string>
+    <string name="option_digital">Цифровой</string>
+    <string name="option_matrix">Матрица</string>
+    <string name="option_system">система</string>
+    <string name="option_24_hour">24 часа</string>
+    <string name="option_12_hour">12 часов</string>
+    <string name="option_12_hour_alt">12-часовая соль</string>
+    <string name="option_date_format_1">чт, 5 марта</string>
+    <string name="option_date_format_2">Чт, 5 марта</string>
+    <string name="option_date_format_3">5 марта</string>
+    <string name="option_date_format_4">5 марта</string>
+    <string name="option_date_format_5">Среда</string>
+    <string name="option_simple_tray">Простой поднос</string>
+    <string name="option_letters">Письма</string>
+    <string name="option_hub">хаб</string>
+    <string name="option_pill">Таблетка</string>
+    <string name="option_rounded">Округленный</string>
+    <string name="option_square">Квадрат</string>
+    <string name="option_az">A-Z</string>
+    <string name="option_most_used">Наиболее часто используемые</string>
+    <string name="option_last_used">Последний раз использованный</string>
+    <string name="option_recents">Недавние</string>
+    <string name="option_today">Сегодня</string>
+    <string name="option_this_week">На этой неделе</string>
+    <string name="option_this_month">В этом месяце</string>
+    <string name="option_all_time">Все время</string>
+    <string name="option_time">Время</string>
+    <string name="option_money">Деньги</string>
+    <string name="option_coffee">Кофе</string>
+    <string name="option_none_widget">Нет</string>
+    <string name="option_all">Все</string>
+
+    <!-- Icon style -->
+    <string name="icon_style">Стиль иконок</string>
+    <string name="icon_shape">Форма значка</string>
+    <string name="icon_none">Нет</string>
+    <string name="icon_letters">Письма</string>
+    <string name="icon_inkos">Тонированные</string>
+    <string name="icon_minimal">Глиф</string>
+    <string name="icon_filled">Заполнено</string>
+    <string name="icon_tint_contrast">Контраст оттенков</string>
+    <string name="desc_icon_tint_contrast">Отрегулируйте контраст тонированных значков</string>
+    <string name="icon_system">система</string>
+    <string name="icon_preview_text">Ab</string>
+
+    <!-- Recents -->
+    <string name="default_view">Вид по умолчанию</string>
+    <string name="usage_period">Период использования</string>
+    <string name="most_used_unit">Самая используемая единица</string>
+    <string name="currency_symbol">Символ валюты</string>
+    <string name="hourly_rate">Почасовая ставка</string>
+    <string name="hourly_rate_hint">Почасовая ставка (целое число)</string>
+    <string name="unit_emoji">Смайлик юни</string>
+    <string name="coffee_price">Цена кофе</string>
+    <string name="coffee_price_hint">Цена за кофе (целое число)</string>
+    <string name="usage_permission">Разрешение на использование</string>
+    <string name="no_recent_apps">Нет последних приложений</string>
+
+    <!-- Wallpaper -->
+    <string name="wallpaper">обои</string>
+    <string name="wallpaper_visibility">Видимость обоев</string>
+    <string name="wallpaper_set">ПРИМЕНЯТЬ</string>
+    <string name="wallpaper_custom_title">ОБЫЧАЙ</string>
+    <string name="set_wallpaper_for">Установить обои для</string>
+    <string name="wallpaper_inkos">Операционная система Bink</string>
+    <string name="wallpaper_android">Android</string>
+    <string name="wallpaper_home_screen">Домашний экран</string>
+    <string name="wallpaper_lock_screen">Экран блокировки</string>
+    <string name="wallpaper_both">Обе</string>
+    <string name="about_inkos_wallpaper">Об обоях Bink OS</string>
+    <string name="what_is_inkos_wallpaper">Что такое обои Bink OS?</string>
+    <string name="inkos_wallpaper_explanation">Обои Bink OS — это «искусственные» обои, это изображение, которое появляется поверх реального слоя обоев Android.\n\nЭта функция призвана обойти обрезку и масштабирование обоев Android, что может привести к нарушению масштабирования до 1:1, что может привести к дефектам изображения, особенно если вы используете устройство с электронными чернилами.\n\nУбедитесь, что вы используете правильное соотношение сторон или используйте точное разрешение, соответствующее разрешению экрана.\n\nУстановка обоев для Android автоматически удалит обои Bink OS.</string>
+
+    <!-- Theme config -->
+    <string name="theme_config">Конфигурация темы</string>
+    <string name="theme_config_hint">Отключите настройки, которые вы не хотите переопределять. Включенные настройки заменят существующие настройки.</string>
+    <string name="config_colors">Цвета</string>
+    <string name="config_font">Шрифт</string>
+    <string name="config_icons">иконы</string>
+    <string name="config_layout">Макет</string>
+    <string name="config_wallpaper">обои</string>
+    <string name="theme_exported">Тема экспортирована</string>
+    <string name="theme_imported">Тема импортирована</string>
+    <string name="theme_applied">Тема применена</string>
+
+    <!-- Backup / Restore -->
+    <string name="backup_restore_title">РЕЗЕРВНОЕ КОПИРОВАНИЕ/ВОССТАНОВЛЕНИЕ</string>
+    <string name="restore_data">Восстановить данные</string>
+    <string name="export_theme">Тема экспорта</string>
+    <string name="import_theme">Импортировать тему</string>
+    <string name="theme_scope_hint">Только внешний вид — избранное, псевдонимы приложений и настройки уведомлений не затрагиваются</string>
+    <string name="clear_all_data">Очистить все данные</string>
+    <string name="theme_export_import">Файл темы</string>
+    <string name="desc_backup_restore">Резервное копирование, восстановление или очистка всех данных</string>
+    <string name="desc_theme_export_import">Экспорт или импорт настроек внешнего вида</string>
+    <string name="clear_all_data_confirm_title">Очистить все данные</string>
+    <string name="clear_all_data_confirm_description">Это приведет к удалению всех настроек, пользовательских шрифтов, обоев и кэшированных данных. Это нельзя отменить.</string>
+
+    <!-- Quick Menu -->
+    <string name="quick_menu">БЫСТРОЕ МЕНЮ</string>
+    <string name="inkos_settings">Настройки операционной системы Bink</string>
+    <string name="system_settings">Системные настройки</string>
+
+    <!-- Media player -->
+    <string name="open_music_app">Открыть музыкальное приложение</string>
+    <string name="previous_track">Предыдущий трек</string>
+    <string name="play_or_pause">Воспроизвести или сделать паузу</string>
+    <string name="next_track">Следующий трек</string>
+    <string name="stop_playback">Остановить воспроизведение</string>
+
+    <!-- Private Space -->
+    <string name="alert_requires_android_v">Для этой функции требуется Android 15 или более поздняя версия.</string>
+    <string name="toast_private_space_default_home_screen">Bink OS должна быть программой запуска по умолчанию для доступа к личному пространству.</string>
+    <string name="toast_private_space_locked">Личное пространство заперто</string>
+    <string name="toast_private_space_unlocked">Личное пространство разблокировано</string>
+    <string name="toast_private_space_not_available">Частное пространство недоступно</string>
+
+    <!-- Work Profile -->
+    <string name="work_profile">Рабочий профиль</string>
+    <string name="toast_work_profile_paused">Рабочий профиль приостановлен</string>
+    <string name="toast_work_profile_resumed">Рабочий профиль возобновлен</string>
+    <string name="toast_work_profile_not_available">Рабочий профиль недоступен</string>
+
+    <!-- Hub -->
+    <string name="hub_all">Все</string>
+    <string name="hub_messages">Сообщения</string>
+    <string name="hub_calls">Звонки</string>
+    <string name="hub_email">Электронная почта</string>
+    <string name="hub_events">События</string>
+    <string name="hub_other">Другой</string>
+    <string name="hub_action">Действие</string>
+    <string name="hub_open">Открыть</string>
+    <string name="hub_clear_all">Очистить уведомления</string>
+    <string name="hub_clear">Чисто</string>
+
+    <!-- Privacy Policy -->
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="privacy_updated">Последнее обновление: декабрь 2025 г.</string>
+    <string name="privacy_no_data_title">Сбор данных отсутствует</string>
+    <string name="privacy_no_data_body">Bink OS не отслеживает вас. Мы не можем собирать, хранить или передавать ваши данные, потому что Bink OS не имеет возможности получить доступ к вашей личной информации или передать ее.</string>
+    <string name="privacy_no_server_title">Нет подключений к серверу</string>
+    <string name="privacy_no_server_body">Bink OS не подключается ни к каким серверам. Все функции полностью работают на вашем устройстве. Нет сетевой связи и внешних подключений.</string>
+    <string name="privacy_local_title">Только локальные данные</string>
+    <string name="privacy_local_body">Bink OS просматривает и отображает только те данные, которые уже существуют на вашем телефоне. Вся информация о приложении, уведомления и настройки обрабатываются локально. С вашего устройства ничего не покидает.</string>
+    <string name="privacy_open_source_title">Открытый исходный код</string>
+    <string name="privacy_open_source_body">Bink OS имеет открытый исходный код. Чтобы проверить эти утверждения, вы можете ознакомиться с исходным кодом на GitHub.</string>
+    <string name="ofl_title">Лицензия на открытые шрифты 1.1</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome">ДОБРО ПОЖАЛОВАТЬ</string>
+    <string name="onboarding_privacy">ПРИВАТНОСТЬ</string>
+    <string name="onboarding_notifications">УВЕДОМЛЕНИЯ</string>
+    <string name="onboarding_default_launcher">ДОМ ПО УМОЛЧАНИЮ</string>
+    <string name="onboarding_settings">НАСТРОЙКИ</string>
+    <string name="onboarding_theme">ТЕМА</string>
+    <string name="onboarding_home_apps">ФАВОРИТЫ</string>
+    <string name="onboarding_app_version">ВЕРСИЯ ПРИЛОЖЕНИЯ</string>
+    <string name="onboarding_read_policy">ОЗНАКОМЬТЕСЬ С ПОЛНОЙ ПОЛИТИКОЙ</string>
+    <string name="onboarding_agree_policy">Я согласен с политикой конфиденциальности</string>
+    <string name="onboarding_choose_preset">ВЫБЕРИТЕ ПРЕСЕТ ТЕМЫ</string>
+    <string name="onboarding_edit_favorites">РЕДАКТИРОВАТЬ ИЗБРАННОЕ</string>
+    <string name="onboarding_permission_granted">РАЗРЕШЕНИЕ ПРЕДОСТАВЛЕНО</string>
+    <string name="onboarding_grant_permission">ПРЕДОСТАВИТЬ РАЗРЕШЕНИЕ</string>
+    <string name="onboarding_default_set">НАБОР ЛАУНЧЕРА ПО УМОЛЧАНИЮ</string>
+    <string name="onboarding_set_default">УСТАНОВИТЬ ЛАУНЧЕР ПО УМОЛЧАНИЮ</string>
+
+    <!-- Accessibility -->
+    <string name="accessibility_service_name">Служба действий Bink OS</string>
+    <string name="accessibility_service_description">Bink OS использует эту службу специальных возможностей исключительно для выполнения системных действий, назначаемых жестам: блокировки экрана, открытия последних приложений, открытия быстрых настроек и открытия диалогового окна питания. Этот сервис не читает, не собирает, не хранит и не передает содержимое экрана, личные данные или информацию о пользователях. Никакие данные не покидают ваше устройство.</string>
+    <string name="can_not_delete_system_apps">Невозможно удалить системные приложения</string>
+    <string name="drawer_list_empty_hint">Приложения не найдены</string>
+    <string name="long_press_for_settings">Нажмите и удерживайте в любом месте для настройки</string>
+    <string name="long_press_to_select_app">Длительное нажатие для выбора приложения</string>
+    <string name="swipe_up_for_apps">Проведите пальцем вверх и вниз для просмотра страниц</string>
+    <string name="app_drawer_tips">Совет: проведите пальцем вниз, чтобы закрыть страницу. Прокрутите, чтобы скрыть клавиатуру.</string>
+
+    <!-- Biometric -->
+    <string name="text_authentication_cancel">Отмена аутентификации.</string>
+    <string name="text_authentication_error">Ошибка аутентификации: %1$s (код %2$d)</string>
+    <string name="text_authentication_failed">Сбой аутентификации.</string>
+    <string name="text_biometric_login">Биометрический вход в Bink OS Settings</string>
+    <string name="text_biometric_login_app">Биометрический вход для %1$s</string>
+    <string name="text_biometric_login_sub">Войдите в систему, используя свои биометрические данные.</string>
+
+    <!-- Crash reporting -->
+    <string name="acra_crash">Сбой</string>
+    <string name="acra_dialog_text">К сожалению, в %1$s возникла непредвиденная проблема, и ее необходимо закрыть. Если вы сообщите об этом, в трекере Bink OS появится предварительно заполненная проблема с данными вашего устройства и трассировкой стека.\n\nОтправляется только то, что вы видите в предварительном просмотре выпуска. Ничто не будет загружено, пока вы сами не отправите сообщение.</string>
+    <string name="acra_send_report">Отчет на GitHub</string>
+    <string name="acra_dont_send">Перезапустить</string>
+    <string name="acra_no_browser">Нет браузера, в котором можно было бы открыть страницу проблемы.</string>
+
+    <!-- Errors -->
+    <string name="error_invalid_file_title">Неверный тип файла</string>
+    <string name="error_invalid_file_message">Используйте экспортированный резервный файл.json</string>
+    <string name="error_no_file_picker_title">Средство выбора файлов не найдено</string>
+    <string name="error_no_file_picker_message">Совместимый файловый менеджер не установлен. Для восстановления резервных копий установите приложение для управления файлами.</string>
+
+    <!-- Toast messages -->
+    <string name="toast_copied">Скопировано</string>
+    <string name="toast_pasted">Вклеено</string>
+    <string name="toast_permission_failed">Запрос разрешения не удался. Пожалуйста, попробуйте еще раз.</string>
+    <string name="toast_bluetooth_permission">Для переключения требуется разрешение Bluetooth</string>
+    <string name="toast_phone_permission">Требуется разрешение штата телефона</string>
+    <string name="toast_camera_permission">Для использования фонарика требуется разрешение камеры</string>
+    <string name="toast_please_wait">Пожалуйста, подождите...</string>
+    <string name="toast_all_dismissed">Все уведомления отклонены</string>
+    <string name="toast_no_flashlight">Фонарик недоступен</string>
+    <string name="toast_allow_bluetooth">Разрешить переключение разрешения Bluetooth</string>
+    <string name="toast_allow_camera">Разрешить камере использовать фонарик</string>
+    <string name="toast_android15_bluetooth">Для Android 15+ требуется ручное переключение Bluetooth</string>
+    <string name="toast_no_widgets_available">Нет доступных виджетов</string>
+    <string name="toast_widget_config_unavailable">Конфигурация виджета недоступна</string>
+    <string name="toast_shortcut_unpinned">Ярлык не закреплен</string>
+    <string name="toast_unpin_failed">Не удалось отсоединить ярлык</string>
+    <string name="toast_shortcut_removed">Ярлык удален из ящика</string>
+    <string name="toast_biometric_unavailable">Биометрическая аутентификация недоступна</string>
+
+    <!-- Permission dialogs -->
+    <string name="perm_bluetooth_title">Разрешение Bluetooth</string>
+    <string name="perm_bluetooth_body">Для включения и выключения Bluetooth в панели быстрых настроек этому приложению требуется разрешение Bluetooth.</string>
+    <string name="perm_phone_title">Разрешение штата телефона</string>
+    <string name="perm_phone_body">Для чтения и управления настройками мобильных данных из панели быстрых настроек этому приложению требуется разрешение состояния телефона.</string>
+    <string name="perm_camera_title">Разрешение камеры</string>
+    <string name="perm_camera_body">Для использования функции фонарика в панели быстрых настроек этому приложению требуется разрешение камеры.</string>
+    <string name="perm_write_settings_title">Разрешение на изменение системных настроек</string>
+    <string name="perm_write_settings_body">Этому приложению требуется разрешение на изменение системных настроек для управления яркостью экрана. Вы перейдете в настройки Android, чтобы предоставить это разрешение.</string>
+    <string name="perm_notification_title">Доступ к уведомлениям</string>
+    <string name="perm_notification_body">Bink OS нужен доступ к уведомлениям, чтобы ваши уведомления отображались здесь. Вы перейдете в настройки Android, чтобы предоставить это разрешение.</string>
+    <string name="bluetooth_permission_required_title">ТРЕБУЕТСЯ РАЗРЕШЕНИЕ BLUETOOTH:</string>
+    <string name="bluetooth_permission_required_body">Этот конкретный инструмент полезен только для Mudita Kompakt или других телефонов, у которых нет истории Bluetooth. Отсутствуют разрешения: %1$s. Предоставьте разрешения на использование функций Bluetooth.</string>
+
+    <!-- Widgets (Android home/lock screen) -->
+    <string name="quote_widget_label">Цитата</string>
+    <string name="quote_widget_description">Показать ценовое предложение дома</string>
+    <string name="quote_widget_loading">Загрузка...</string>
+    <string name="notification_widget_label">Уведомление LS</string>
+    <string name="notification_widget_description">Показывает количество последних приложений</string>
+
+    <!-- Settings item descriptions -->
+    <string name="desc_home_settings">Виджеты, часы и строка состояния</string>
+    <string name="desc_drawer_settings">Стиль, сортировка и поиск</string>
+    <string name="desc_fonts_settings">Типографика и размер текста</string>
+    <string name="desc_look_feel_settings">Тема, цвета и обои</string>
+    <string name="desc_gestures_settings">Действия с помощью пальца и нажатия</string>
+    <string name="desc_notifications_settings">Значки и точки уведомлений</string>
+    <string name="desc_private_space">Управляйте личным пространством</string>
+    <string name="desc_work_profile">Переключить рабочие приложения</string>
+    <string name="desc_advanced_settings">Лаунчер и утилиты</string>
+    <string name="desc_extras_settings">Дополнения и инструменты</string>
+    <string name="desc_report_bugs">Сообщайте об ошибках или функциях</string>
+    <string name="desc_reddit_community">Присоединяйтесь к сообществу Reddit</string>
+    <string name="desc_app_version">Нажмите, чтобы просмотреть информацию о приложении</string>
+    <string name="desc_font_license">Лицензия на открытые шрифты</string>
+    <string name="desc_open_source">Оригинальные вилки</string>
+    <string name="desc_eink_mode">Очистить &gt; Контрастность &gt; Прочитать</string>
+    <string name="desc_eink_auto_refresh">Уменьшите количество ореолов электронных чернил</string>
+    <string name="desc_eink_home_only">Автоматическое обновление только дома</string>
+    <string name="desc_eink_interval">Интервал между обновлениями</string>
+    <string name="desc_volume_keys">Используйте клавиши регулировки громкости для страниц</string>
+    <string name="desc_lock_home_apps">Предотвращение перестановки приложений</string>
+    <string name="desc_longpress_app_info">Длительное нажатие для получения информации о приложении</string>
+    <string name="desc_lock_settings">Биометрический замок для настроек</string>
+    <string name="desc_app_padding">Разрыв между фаворитами</string>
+    <string name="desc_home_y_offset">Вертикальное положение приложений</string>
+    <string name="desc_top_widget_margin">Пробел над часами/датой</string>
+    <string name="desc_bottom_widget_margin">Пробел под нижним виджетом</string>
+    <string name="desc_home_apps_num">Избранное, показанное на главной странице</string>
+    <string name="desc_home_pages_num">Количество страниц на домашней странице</string>
+    <string name="page_indicator_margin">Маржа индикаторов страницы</string>
+    <string name="desc_page_indicator_margin">Зазор между точками страницы и краем экрана на главной странице, в трее и на хабе.</string>
+    <string name="option_auto">авто</string>
+    <string name="desc_page_indicator">Показать точки индикатора страницы</string>
+    <string name="desc_page_reset">Всегда возвращается на первую страницу</string>
+    <string name="desc_home_alignment">Выровняйте избранное</string>
+    <string name="desc_show_clock">Показать часы дома</string>
+    <string name="desc_clock_format">Выберите 12 часов, 24 часа или систему</string>
+    <string name="desc_clock_style">Визуальный стиль часов</string>
+    <string name="desc_show_am_pm">Отображение AM/PM на часах</string>
+    <string name="desc_dual_clocks">Двойные часы с часовым поясом</string>
+    <string name="desc_second_clock_offset">Установите разницу в часовых поясах</string>
+    <string name="desc_clock_alignment">Выровняйте часы</string>
+    <string name="desc_show_date">Показать дату дома</string>
+    <string name="desc_date_format">Формат отображения даты</string>
+    <string name="desc_show_battery">% заряда батареи по состоянию на текущий момент</string>
+    <string name="desc_notification_count">Количество непрочитанных уведомлений</string>
+    <string name="desc_notification_style">Буквы или простой поднос</string>
+    <string name="desc_date_alignment">Выровнять строку даты</string>
+    <string name="desc_audio_widget">Элементы управления воспроизведением мультимедиа</string>
+    <string name="desc_bottom_widget">Выберите нижний виджет</string>
+    <string name="desc_events_calendar">Календарь событий</string>
+    <string name="desc_events_filter">Фильтрация событий по временному диапазону</string>
+    <string name="desc_quote_text">Настраиваемый текст цитаты</string>
+    <string name="desc_quote_alignment">Выровняйте виджет цитаты</string>
+    <string name="desc_choose_widget">Выберите виджет для Android</string>
+    <string name="desc_choose_app">Виджет какого приложения показать</string>
+    <string name="search_placeholder">Поиск</string>
+    <string name="desc_widget_height">Высота виджета Android</string>
+    <string name="desc_widget_margin_start">Левое поле виджета</string>
+    <string name="desc_widget_margin_end">Правое поле виджета</string>
+    <string name="desc_remove_widget">Удалить текущий виджет</string>
+    <string name="desc_extend_area">Полная ширина для избранного</string>
+    <string name="desc_all_apps">Просмотрите все установленные приложения</string>
+    <string name="desc_hidden_apps">Управление скрытыми приложениями</string>
+    <string name="desc_app_shortcuts">Управление ярлыками приложений</string>
+    <string name="desc_drawer_font_size">Размер шрифта приложения Drawer</string>
+    <string name="desc_drawer_gap">Разрыв между приложениями для ящиков</string>
+    <string name="desc_drawer_alignment">Совместите приложения для ящиков</string>
+    <string name="desc_drawer_icons">Показать значки в ящике</string>
+    <string name="desc_az_filter">Фильтр быстрой навигации от А до Я</string>
+    <string name="desc_drawer_sort">Порядок сортировки приложений в ящике</string>
+    <string name="desc_hide_home_apps">Скрыть избранное в ящике</string>
+    <string name="desc_show_search_bar">Показать панель поиска</string>
+    <string name="desc_auto_keyboard">Автоматическое открывание клавиатуры</string>
+    <string name="desc_auto_open_result">Автоматическое открытие одного результата</string>
+    <string name="desc_search_hidden">Ищите также скрытые приложения</string>
+    <string name="desc_search_contacts">Также ищите контакты</string>
+    <string name="desc_contact_lists">Выберите списки контактов</string>
+    <string name="desc_search_web">Включить веб-результаты</string>
+    <string name="desc_search_settings">Включить результаты настроек</string>
+    <string name="desc_search_music">Включить музыкальные результаты</string>
+    <string name="desc_search_files">Поиск файлов в папках</string>
+    <string name="desc_search_folders">Управление папками для поиска</string>
+    <string name="desc_theme_preset">Выберите предустановку темы</string>
+    <string name="desc_theme_mode">Свет, темнота или система</string>
+    <string name="desc_element_colors">Редактирование фона и текста</string>
+    <string name="desc_wallpaper">Выберите обои</string>
+    <string name="desc_wallpaper_opacity">Настройка видимости обоев</string>
+    <string name="desc_show_icons">Показать значки рядом с именами</string>
+    <string name="desc_icon_pack">Выберите пакет иконок</string>
+    <string name="desc_icon_shape">Форма иконочных масок</string>
+    <string name="desc_button_corners">Угловой стиль кнопок пользовательского интерфейса</string>
+    <string name="desc_text_islands">Формы фона текста</string>
+    <string name="desc_invert_islands">Поменяйте островной текст и большой цвет</string>
+    <string name="desc_vibration">Вибрируйте при прикосновении</string>
+    <string name="desc_vibration_strength">Отрегулируйте, насколько сильны все вибрации</string>
+    <string name="desc_status_bar">Показать строку состояния системы</string>
+    <string name="desc_navigation_bar">Показать панель навигации системы</string>
+    <string name="desc_double_tap">Действие двойного нажатия</string>
+    <string name="desc_clock_tap">Действие нажатия на часы</string>
+    <string name="desc_date_tap">Действие нажатия даты</string>
+    <string name="desc_quote_tap">Действие нажатия на цитату</string>
+    <string name="desc_swipe_left">Проведите пальцем влево</string>
+    <string name="desc_swipe_right">Проведите пальцем вправо</string>
+    <string name="desc_swipe_up">Действие «Проведите пальцем вверх»</string>
+    <string name="desc_swipe_down">Действие «Проведите пальцем вниз»</string>
+    <string name="desc_short_swipe">Чувствительность к короткому смахиванию</string>
+    <string name="desc_long_swipe">Чувствительность к длинным смахиванию</string>
+    <string name="desc_edge_swipe">Используйте Bink OS edge, чтобы вернуться назад</string>
+    <string name="desc_universal_font">Один шрифт для всего</string>
+    <string name="desc_universal_font_select">Выберите универсальный шрифт</string>
+    <string name="desc_settings_font">Шрифт настроек</string>
+    <string name="desc_settings_size">Размер текста для настроек</string>
+    <string name="desc_apps_font">Шрифт для названий приложений</string>
+    <string name="desc_apps_size">Размер текста для названий приложений</string>
+    <string name="desc_app_name_mode">Регистр букв</string>
+    <string name="desc_clock_font">Шрифт для виджета часов</string>
+    <string name="desc_clock_size">Размер текста для часов</string>
+    <string name="desc_date_font">Шрифт для отображения даты</string>
+    <string name="desc_date_size">Размер текста для даты</string>
+    <string name="desc_quote_font">Шрифт цитаты</string>
+    <string name="desc_quote_size">Размер текста для цитат</string>
+    <string name="desc_noti_label_font">Шрифт уведомлений на этикетках</string>
+    <string name="desc_noti_label_size">Размер уведомлений на этикетках</string>
+    <string name="desc_letters_title">Заголовок букв</string>
+    <string name="desc_letters_title_font">Шрифт заголовка букв</string>
+    <string name="desc_letters_title_size">Размер заголовка букв</string>
+    <string name="desc_noti_body_font">Шрифт тела уведомления</string>
+    <string name="desc_noti_body_size">Размер тела уведомления</string>
+    <string name="desc_noti_access">Разрешение на чтение уведомлений</string>
+    <string name="desc_noti_dots">Точки уведомлений в приложениях</string>
+    <string name="desc_noti_text_home">Текст уведомления на домашней странице</string>
+    <string name="desc_media_indicator">Индикатор воспроизведения мультимедиа</string>
+    <string name="desc_media_track_name">Показать название проигрываемого трека</string>
+    <string name="desc_noti_app_filter">Выберите, какие приложения отображают уведомления на главной странице</string>
+    <string name="desc_sender_name">Показать имя отправителя сообщения</string>
+    <string name="desc_group_name">Показать название группового чата</string>
+    <string name="desc_message_preview">Текст предварительного просмотра сообщения</string>
+    <string name="desc_noti_char_limit">Ограничение количества символов уведомлений</string>
+    <string name="desc_clear_on_open">Очистить при открытии приложения</string>
+    <string name="desc_letters_filter">Выберите, какие приложения отображают уведомления в письмах</string>
+    <string name="desc_noti_per_page">Уведомления на странице</string>
+    <string name="desc_bottom_nav">Навигация по нижней странице</string>
+    <string name="desc_simple_tray_filter">Выберите, какие приложения отображают уведомления в Simple Tray</string>
+
+    <string name="accessibility_permission_title">Требуется разрешение на доступность</string>
+    <string name="accessibility_permission_message">Для выполнения этого жеста Bink OS требуется доступ к службе специальных возможностей (экран блокировки, последние приложения, быстрые настройки или диалог питания).\n\nЭта служба выполняет только назначенное вами системное действие. Он не читает содержимое экрана, не собирает личные данные и не передает какую-либо информацию. Вся обработка данных сохраняется на вашем устройстве.\n\nВы перейдете в настройки специальных возможностей, чтобы включить службу действий Bink OS.</string>
+    <string name="btn_deny">Отказать</string>
+    <string name="btn_allow">Разрешить</string>
+    <string name="write_settings_permission_title">Изменить системные настройки</string>
+    <string name="write_settings_permission_message">Для управления яркостью требуется разрешение на изменение системных настроек. Вы перейдете к настройкам, чтобы предоставить это разрешение.</string>
+
+    <!-- Shared value labels -->
+    <string name="text_none">Нет</string>
+    <string name="close">Закрыть</string>
+
+    <!-- Edit mode sheets (EditModeHelper) -->
+    <string name="edit_menu_events_hide_controls">Скрыть шевроны и иконку</string>
+    <string name="edit_menu_quote_size">Размер цитаты</string>
+    <string name="edit_menu_quote_font_label">Шрифт цитаты</string>
+    <string name="edit_menu_text_size">Размер текста</string>
+    <string name="edit_menu_font">Шрифт</string>
+    <string name="edit_menu_quote_click_action">Нажмите «Действие цитаты»</string>
+    <string name="edit_menu_theme_mode">Тематический режим</string>
+    <string name="edit_menu_chosen_theme">Выбранный пресет</string>
+    <string name="edit_menu_value_set">Набор</string>
+    <string name="edit_menu_apps_alignment">Согласование приложений</string>
+    <string name="edit_menu_page_indicator">Индикаторы страницы</string>
+    <string name="edit_panel_widget">Нижний виджет</string>
+    <string name="edit_panel_desc_widget_function">Какой виджет отображается и где</string>
+    <string name="edit_panel_desc_widget_style">Текст и внешний вид</string>
+    <string name="edit_panel_desc_widget_gestures">Действия нажатий и жестов</string>
+    <string name="choose_app_title">Выберите приложение</string>
+    <string name="edit_panel_clock">Часы</string>
+    <string name="edit_panel_date">Дата</string>
+    <string name="edit_panel_apps">Приложения</string>
+    <string name="edit_panel_background">Справочная информация</string>
+    <string name="edit_panel_desc_style">Шрифт, размер и макет</string>
+    <string name="edit_panel_desc_function">Видимость, формат и поведение</string>
+    <string name="edit_panel_desc_gestures">Действия нажатий и жестов</string>
+    <string name="edit_panel_desc_apps_font">Шрифт, используемый для названий приложений</string>
+    <string name="edit_panel_desc_apps_size">Размер значка и зазор</string>
+    <string name="edit_panel_desc_apps_name">Буквенный регистр названий приложений</string>
+    <string name="edit_panel_desc_apps_style">Шрифт, размер и стиль имени</string>
+    <string name="edit_panel_desc_apps_icons">Форма и источник значка</string>
+    <string name="edit_panel_desc_apps_function">Количество приложений на странице, пейджинге и области нажатий</string>
+    <string name="edit_panel_desc_apps_type">Значки и надписи на значках приложений</string>
+    <string name="edit_panel_desc_theme">Тема, цвета и обои</string>
+    <string name="edit_panel_desc_alignment">Где находятся часы, приложения и виджет</string>
+    <string name="edit_panel_desc_islands">Острова и угловой стиль</string>
+    <string name="edit_menu_page_indicator_margin_fmt">Маржа индикаторов страницы: %1$d</string>
+    <string name="edit_menu_top_widget_offset_fmt">Смещение верхнего виджета: %1$d</string>
+    <string name="edit_menu_bottom_widget_offset_fmt">Смещение нижнего виджета: %1$d</string>
+    <string name="edit_menu_home_apps_x_offset_fmt">Смещение по оси X в избранном: %1$d</string>
+    <string name="edit_menu_home_apps_y_offset_fmt">Смещение по оси Y в избранном: %1$d</string>
+    <string name="edit_menu_corners">Углы</string>
+    <string name="edit_menu_double_tap_action">Действие двойным нажатием</string>
+    <string name="edit_menu_enable_icons">Включить значки</string>
+    <string name="edit_menu_enable_search">Включить поиск</string>
+    <string name="edit_menu_search_contacts">Поиск контактов</string>
+    <string name="edit_menu_search_web">Поиск в Интернете</string>
+    <string name="edit_menu_search_settings">Настройки поиска</string>
+    <string name="edit_menu_search_music">Поиск музыки</string>
+    <string name="edit_menu_search_files">Поиск файлов</string>
+    <string name="edit_menu_page_indicators">Индикаторы страницы</string>
+    <string name="edit_menu_notification_badge">Значок уведомления</string>
+    <string name="edit_menu_media_playing_badge">Значок воспроизведения мультимедиа</string>
+    <string name="edit_menu_enable_audio_widget">Включить виджет аудио</string>
+    <string name="edit_menu_all_notification_settings">Все настройки уведомлений &gt;</string>
+    <string name="edit_menu_all_notification_settings_upper">Все настройки уведомлений &gt;</string>
+    <string name="edit_menu_clear_conversation">Четкая беседа при открытии приложения</string>
+
+    <!-- Settings screens (SettingsFragment) -->
+    <string name="settings_support_title">Поддержка</string>
+    <string name="settings_extras_title">Дополнения</string>
+    <string name="settings_invalid_font_title">Неверный файл шрифта</string>
+    <string name="settings_invalid_font_message">Не удалось загрузить выбранный файл в качестве шрифта. Выберите правильный файл шрифта.</string>
+    <string name="settings_file_error_title">Ошибка файла</string>
+    <string name="settings_file_error_message">Не удалось скопировать выбранный файл. Пожалуйста, попробуйте еще раз.</string>
+    <string name="settings_paused_suffix">«(приостановлено)»</string>
+    <!-- In-app update check (Settings -> Support) -->
+    <string name="settings_check_update">Проверьте наличие обновлений</string>
+    <string name="desc_check_update">Узнайте, доступна ли новая версия Bink OS</string>
+    <string name="update_checking">Проверяю...</string>
+    <string name="update_up_to_date_fmt">v%1$s — последняя версия</string>
+    <string name="update_available_desc_fmt">Обновить до версии %1$s</string>
+    <string name="update_check_failed">Не удалось проверить наличие обновлений. Нажмите, чтобы повторить попытку.</string>
+    <string name="update_available_title">Доступно обновление</string>
+    <string name="update_sheet_message_fmt">Узнайте, что нового в v%1$s и загрузите на GitHub</string>
+    <string name="update_view">Показать обновление</string>
+    <string name="update_later">Позже</string>
+    <string name="settings_app_version_title_fmt">%1$s против %2$s</string>
+    <string name="settings_credits_description_fmt">Лаунчер, лаунчер — %1$s</string>
+    <string name="settings_fork_title">Вилка чернил KOS</string>
+    <string name="settings_fork_description">Bink OS — это персональный форк inkOS от gezimos, созданный благодаря оригинальному автору.</string>
+    <string name="settings_system_full_refresh">Полное обновление системы</string>
+    <string name="settings_desc_system_full_refresh">Используйте полное обновление поставщика</string>
+    <string name="settings_page_turn_animation">Обновить анимацию</string>
+    <string name="settings_desc_page_turn_animation">Включить анимацию обновления поставщика</string>
+
+    <string name="settings_page_turn_animation_style">Обновить стиль анимации</string>
+    <string name="settings_desc_page_turn_animation_style">Directional следует за жестом; Ripple использует круговую анимацию</string>
+    <string name="option_page_turn_directional">Направленный</string>
+    <string name="option_page_turn_ripple">Ripple</string>
+    <string name="settings_interaction_fast_mode">Режим интеллектуального обновления</string>
+    <string name="settings_desc_interaction_fast_mode">Переключите режим обновления Bink OS на основе взаимодействия</string>
+    <string name="smart_refresh_guide_line">Bink OS использует Regal для четкого отображения текста и автоматически переключается на Extreme для плавной прокрутки</string>
+    <string name="settings_desc_choose_launcher">Выберите, какой лаунчер использовать</string>
+    <string name="settings_desc_view_onboarding">Снова просмотрите мастер настройки</string>
+    <string name="settings_desc_guide">Изучите жесты и взаимодействия</string>
+    <string name="settings_desc_restart_launcher">Перезапустите Bink OS без перезагрузки устройства</string>
+    <string name="settings_desc_exit_launcher">Переключитесь на другую программу запуска</string>
+    <string name="settings_choose_launcher">Выберите лаунчер</string>
+    <string name="settings_home_apps_x_offset">Избранное X-Offset</string>
+    <string name="settings_desc_home_apps_x_offset">Горизонтальное положение фаворитов</string>
+    <string name="settings_home_apps_y_offset">Избранное смещение по оси</string>
+    <string name="settings_desc_home_apps_y_offset">Вертикальное положение избранного</string>
+    <string name="settings_reset_home_apps_offset">Сбросить смещение избранного</string>
+    <string name="settings_desc_reset_home_apps_offset">Восстановить смещение избранного до 0</string>
+    <string name="settings_top_widget_offset">Смещение верхнего виджета</string>
+    <string name="settings_bottom_widget_offset">Смещение нижнего виджета</string>
+    <string name="settings_desc_bottom_widget_margin">Пространство под нижним виджетом</string>
+    <string name="settings_apps_count_fmt">%1$d приложений</string>
+    <string name="settings_desc_ui_scale">Масштабирование интерфейса «все в одном»</string>
+    <string name="settings_ui_scale_auto_fmt">%1$s (автоматически)</string>
+    <string name="settings_icon_pack_fallback">Пакет иконок</string>
+    <string name="settings_read_more">Прочитайте больше</string>
+    <string name="settings_label_notification_apps">Приложения для уведомлений о маркировке</string>
+    <string name="gesture_vs_page_conflict_title">Жест и конфликт страниц</string>
+    <string name="gesture_vs_page_conflict_desc">Как короткие и длинные свайпы работают с домашними страницами</string>
+    <string name="gesture_vs_page_conflict_line1">По умолчанию, если у вас дома несколько страниц приложений, для прокрутки вверх/вниз потребуются длинные прокрутки.</string>
+    <string name="gesture_vs_page_conflict_line2">Если у вас есть только одна страница приложений, ее нужно будет быстро просмотреть.</string>
+    <string name="gesture_vs_page_conflict_line3">Таким образом, вы можете выбрать любой из вариантов, а ниже вы можете настроить пороговые значения прокрутки.</string>
+
+    <!-- Home tooltips and widgets (HomeUI) -->
+    <string name="home_tooltip_pages_title">Домашние страницы</string>
+    <string name="home_tooltip_swipe_pages">Проведите пальцем вверх/вниз для перемещения между страницами</string>
+    <string name="home_tooltip_long_swipe_drawer">Длительно проведите пальцем по заданному направлению, чтобы открыть экран</string>
+    <string name="home_tooltip_next">Следующий</string>
+    <string name="home_tap_to_choose_widget">Нажмите, чтобы выбрать виджет</string>
+    <string name="home_events_today_fmt">Сегодня %1$s</string>
+
+    <!-- Bottom sheets (ComposeBottomSheet) -->
+    <string name="gesture_tab_android">Android</string>
+    <string name="icon_style_header">СТИЛЬ ИКОНОК</string>
+    <string name="theme_config_header">КОНФИГУРАЦИЯ ТЕМЫ</string>
+    <string name="search_folders_add_folder">+ Добавить папку</string>
+
+    <!-- Search helpers -->
+    <string name="search_contact_action">Контактное действие</string>
+    <string name="contact_account_phone">Телефон</string>
+    <string name="contact_account_google">Google</string>
+    <string name="contact_account_sim">SIM</string>
+    <string name="contact_account_sdn">SDN</string>
+    <string name="contact_account_exchange">Биржа</string>
+    <string name="toast_no_music_player">Музыкальный проигрыватель не найден</string>
+    <string name="toast_no_app_to_open_file">Не найдено ни одного приложения для открытия этого файла</string>
+
+
+    <!-- Language / locale -->
+    <string name="language">Язык</string>
+    <string name="language_system">Как в системе</string>
+    <string name="language_english">English</string>
+    <string name="language_chinese">简体中文</string>
+    <string name="language_russian">Русский</string>
+    <string name="desc_language">Язык отображения приложения</string>
+
+    <!-- Onboarding & guide -->
+    <string name="onboarding_desc_0">Интерфейс, не отвлекающий внимание, обеспечивает четкость и сосредоточенность. Оптимизирован для устройств с электронными чернилами, телефонов QWERTY и T9.</string>
+    <string name="onboarding_desc_1">Bink OS не собирает, не хранит и не передает какие-либо данные. Нет подключений к серверу и отслеживания. Все остается на вашем устройстве.</string>
+    <string name="onboarding_desc_2">Предоставьте доступ к уведомлениям, чтобы Bink OS могла отображать уведомления Android на главной странице, в письмах, в Simple Tray или Hub.</string>
+    <string name="onboarding_desc_3">Чтобы сделать Bink OS вашим новым приложением домашним, установите его в качестве средства запуска по умолчанию. Это можно изменить позже в настройках.</string>
+    <string name="onboarding_desc_4">Зажмите пустые области, чтобы открыть быстрое меню. Оттуда откройте «Все настройки» или «Режим редактирования».</string>
+    <string name="onboarding_desc_5">Выберите предустановку цветов для панели запуска или пропустите ее, чтобы сохранить текущую тему и начать с нуля.</string>
+    <string name="onboarding_desc_6">Выберите сочетания клавиш на главной странице и упорядочьте их с помощью команды «Изменить избранное». Вы по-прежнему можете долго нажимать на отдельные приложения дома, чтобы заменить их по отдельности, как и раньше.</string>
+    <string name="onboarding_confirm_read">Я ПОДТВЕРЖДАЮ, ЧТО ПРОЧИТАЛ</string>
+    <string name="guide_title">ПУТЕВОДИТЕЛЬ</string>
+    <string name="guide_back">НАЗАД</string>
+    <string name="guide_home">ДОМОЙ</string>
+    <string name="page_counter_fmt">%1$d/%2$d</string>
+
+    <!-- Short swipe zone -->
+    <string name="edit_menu_short_swipe_area">Короткая область смахивания</string>
+
+    <!-- Short swipe zone editor -->
+    <string name="short_swipe_zone_title">Короткая область смахивания</string>
+    <string name="short_swipe_zone_caption">Жесты короткого смахивания работают только в выделенной области</string>
+    <string name="zone_top_boundary">Верхняя граница</string>
+    <string name="zone_bottom_boundary">Нижняя граница</string>
+    <string name="zone_stepper_hint">Перемещайте границы с помощью клавиш − и + или перетащите две полосы</string>
+
+    <!-- Short swipe zone editor -->
+    <!-- Simple tray brightness bar -->
+    <string name="enable_brightness_slider">Ползунок яркости</string>
+    <string name="brightness_restored_fmt">Яркость восстановлена до %1$d</string>
+    <string name="brightness_dimmed_fmt">Яркость затемнена (сохранено: %1$d)</string>
+    <string name="brightness_unavailable">Регулировка яркости недоступна</string>
+    <string name="brightness_permission_required">Требуется разрешение для управления яркостью</string>
+    <string name="brightness_write_settings_required">Пожалуйста, включите «Изменить системные настройки», чтобы Bink OS использовала жест яркости. Это функция для Mudita Kompakt.</string>
+    <string name="clear_all">Очистить уведомления</string>
+    <string name="settings_label">Настройки</string>
+    <string name="desc_simple_tray_brightness">Покажите полосу яркости в верхней части Simple Tray</string>
+    <string name="onboarding_eink_title">ДОПОЛНИТЕЛЬНЫЕ УСЛУГИ</string>
+        <string name="onboarding_eink_full_refresh_title">Полное обновление</string>
+    <string name="onboarding_eink_full_refresh_desc">Используйте полное обновление поставщика</string>
+    <string name="onboarding_eink_page_turn_title">Обновить анимацию</string>
+<string name="onboarding_eink_desc">Ваше устройство поддерживает следующие функции электронных чернил производителя; они вступают в силу сразу после их включения:</string>
+<string name="onboarding_eink_animation_scope">Обновить анимацию можно только в том случае, если установлен режим обновления Regal или HD256.</string>
+    <string name="tooltip_edit_favorites_title">Редактирование избранного</string>
+    <string name="tooltip_edit_favorites_line1">Нажмите на цифры вверху, чтобы изменить количество приложений/страниц.</string>
+    <string name="tooltip_edit_favorites_line2">Перетащите значок =, чтобы изменить порядок приложений.</string>
+    <string name="tooltip_hidden_apps_title">Скрытые приложения</string>
+    <string name="tooltip_hidden_apps_line1">Нажмите на заголовок, чтобы выбрать несколько приложений, которые нужно скрыть или показать.</string>
+    <string name="tooltip_edit_hidden_apps_title">Скрыть приложения</string>
+    <string name="tooltip_edit_hidden_apps_line1">Нажмите приложения, чтобы скрыть или показать их, затем нажмите Готово.</string>
+    <string name="tooltip_recents_title">Недавние</string>
+    <string name="tooltip_recents_line1">Нажмите на заголовок, чтобы переключиться между последними и наиболее часто используемыми</string>
+    <string name="tooltip_letters_title">Письма</string>
+    <string name="tooltip_letters_line1">Проведите пальцем вверх и вниз, чтобы переключаться между уведомлениями.</string>
+    <string name="tooltip_letters_line2">Нажмите и удерживайте кнопку Отклонить, чтобы отклонить все уведомления.</string>
+    <string name="tooltip_edit_bg_title">Справочная информация</string>
+    <string name="tooltip_edit_bg_line">Нажмите на фон, чтобы изменить тему, выравнивание и многое другое</string>
+    <string name="tooltip_edit_clock_title">Часы</string>
+    <string name="tooltip_edit_clock_line">Нажмите на часы, чтобы изменить виджет часов, размер шрифта, формат часов и т. д.</string>
+    <string name="tooltip_edit_date_title">Дата</string>
+    <string name="tooltip_edit_date_line">Нажмите на дату, чтобы изменить дату, размер строки, шрифт, формат и т. д.</string>
+    <string name="tooltip_edit_widget_title">Нижний виджет</string>
+    <string name="tooltip_edit_widget_line">Нажмите на нижний виджет, чтобы изменить размер виджета, тип виджета и другие настройки</string>
+    <string name="tooltip_edit_cue_title">Cue Bars</string>
+    <string name="tooltip_edit_cue_line">Перетащите киевые полосы, чтобы отрегулировать положение домашних элементов</string>
+    <string name="perm_usage_stats_title">Разрешение на статистику использования</string>
+    <string name="perm_usage_stats_message">Для отображения недавно использованных приложений этому приложению требуется разрешение на статистику использования. Вы перейдете в настройки Android, чтобы предоставить это разрешение.</string>
+    <string name="perm_notification_message">Bink OS нужен доступ к уведомлениям, чтобы ваши уведомления отображались здесь. Вы перейдете в настройки Android, чтобы предоставить это разрешение.</string>
+    <string name="perm_write_settings_message">Этому приложению требуется разрешение на изменение системных настроек для управления яркостью экрана. Вы перейдете в настройки Android, чтобы предоставить это разрешение.</string>
+    <string name="apps_header_select">ВЫБЕРИТЕ ПРИЛОЖЕНИЕ</string>
+    <string name="apps_header_hidden">СКРЫТЫЕ ПРИЛОЖЕНИЯ</string>
+    <string name="apps_header_count_fmt">Приложения %1$d/%2$d</string>
+    <string name="apps_header_hidden_count_fmt">%1$d скрыто</string>
+    <string name="apps_header_allowlist_count_fmt">%1$d разрешено</string>
+    <string name="protected_entry">Защита</string>
+    <string name="protected_set_pin">Задать PIN</string>
+    <string name="protected_confirm_pin">Подтвердите PIN</string>
+    <string name="protected_enter_pin">Введите PIN</string>
+    <string name="protected_change_pin">Сменить PIN</string>
+    <string name="protected_disable">Отключить защиту</string>
+    <string name="protected_manage_apps">Выбрать приложения</string>
+    <string name="protected_pin_mismatch">PIN не совпадают</string>
+    <string name="protected_pin_invalid">PIN: 4–8 цифр</string>
+    <string name="protected_pin_wrong">Неверный PIN</string>
+    <string name="protected_disabled_toast">Защита отключена</string>
+    <string name="tooltip_edit_allowlist_title">Разрешённые приложения</string>
+    <string name="tooltip_edit_allowlist_line1">Отметьте приложения для ящика, затем нажмите Готово.</string>
+    <string name="icons_section">иконы</string>
+    <string name="icons_homepage">Главная</string>
+    <string name="icons_hub_tray">Концентратор/простой поднос</string>
+    <string name="icon_disabled">Инвалид</string>
+    <string name="desc_hub_icons">Показать значки приложений в Hub</string>
+    <string name="icons_hub">хаб</string>
+    <string name="wallpaper_delete">Удалить</string>
+    <string name="wallpaper_delete_title">Удалить из галереи?</string>
+    <string name="wallpaper_delete_message">При этом изображение будет удалено только из галереи Bink OS. Оригинальный файл остается на вашем устройстве.</string>
+    <string name="wallpaper_remove">Удалить</string>
+    <string name="icon_center_alignment_hint">Значки приложений недоступны, пока приложения расположены по центру.</string>
+    <string name="search_apps_hint">Приложения для поиска</string>
+    <string name="widget_no_matching_app">Нет подходящих приложений</string>
+    <string name="shortcut_icon_bubble">Пузырь</string>
+    <string name="shortcut_icon_phone">Телефон</string>
+    <string name="shortcut_icon_clock">Часы</string>
+    <string name="shortcut_icon_disabled">Инвалид</string>
+    <string name="shortcut_icon_star">Звезда</string>
+    <string name="shortcut_icon_light">Свет</string>
+    <string name="shortcut_icon_messages">Сообщения</string>
+    <string name="badge_indicator_filled_square">Заполненный квадрат</string>
+    <string name="shortcut_icon_notes">Примечания</string>
+    <string name="badge_indicator_asterisk">Звездочка</string>
+    <string name="badge_indicator_outline_circle">Контурный круг</string>
+    <string name="shortcut_icon_search">Поиск</string>
+    <string name="shortcut_icon_music">Музыка</string>
+    <string name="shortcut_icon_camera">фотоаппарат</string>
+    <string name="badge_indicator_filled_circle">Заполненный круг</string>
+    <string name="badge_indicator_filled_diamond">Заполненный бриллиант</string>
+    <string name="no_matching_items">Нет совпадений</string>
+    <string name="desc_hub_filter">Выберите, какие приложения отображают уведомления в Hub</string>
+    <string name="desc_hide_system_notification">Bink OS не будет показывать системные уведомления во включенном состоянии</string>
+</resources>

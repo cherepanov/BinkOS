@@ -152,6 +152,7 @@ import com.github.gezimos.inkos.ui.compose.axisSwipeGestures
 import com.github.gezimos.inkos.ui.compose.closeOnReverseLongSwipe
 import com.github.gezimos.inkos.ui.compose.gestureHelper
 import com.github.gezimos.inkos.ui.compose.inkOsSafeDrawingPadding
+import com.github.gezimos.inkos.ui.compose.pagedDotWindowStart
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -203,13 +204,17 @@ private fun NotificationPageIndicator(
     val islandsShape = prefs.textIslandsShape
     val color = Theme.colors.text
     val bg = Theme.colors.background
+    val maxDots = 8
+    val dotCount = minOf(pageCount, maxDots)
+    val windowStart = pagedDotWindowStart(currentPage, pageCount, dotCount)
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(8.dp.scaled(screenScale)),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        for (i in 0 until pageCount) {
-            val selected = i == currentPage
+        for (i in 0 until dotCount) {
+            val page = windowStart + i
+            val selected = page == currentPage
             val slotSize = 12.dp.scaled(screenScale)
             val dotSize = if (selected) slotSize else slotSize * (10f / 12f)
             val dotShape = ShapeHelper.getPageDotShape(islandsShape, dotSize)

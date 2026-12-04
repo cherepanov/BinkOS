@@ -60,6 +60,7 @@ import com.github.gezimos.inkos.data.Constants.Action
 import com.github.gezimos.inkos.data.Constants.AppDrawerFlag
 import com.github.gezimos.inkos.data.HomeAppUiState
 import com.github.gezimos.inkos.data.Prefs
+import com.github.gezimos.inkos.helper.AllowlistGate
 import com.github.gezimos.inkos.helper.AudioWidgetHelper
 import com.github.gezimos.inkos.helper.AppWidgetHelper
 import com.github.gezimos.inkos.helper.EditModeHelper
@@ -614,6 +615,7 @@ class HomeFragmentCompose : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        viewModel.clearAllowlistSession()
         isHomeVisible = true
         
         viewModel.refreshClock()
@@ -1149,23 +1151,30 @@ class HomeFragmentCompose : Fragment() {
 
 
     private fun showQuickMenuWithAuth() {
-        if (prefs.settingsLocked) {
-            biometricHelper.startBiometricSettingsAuth(object : BiometricHelper.CallbackSettings {
-                override fun onAuthenticationSucceeded() {
-                    showQuickMenu()
-                }
-                override fun onAuthenticationFailed() {
-                    android.util.Log.e("Authentication", getString(R.string.text_authentication_failed))
-                }
-                override fun onAuthenticationError(errorCode: Int, errorMessage: CharSequence?) {
-                    if (errorCode != BiometricPrompt.ERROR_USER_CANCELED) {
-                        android.util.Log.e("Authentication", getString(R.string.text_authentication_error).format(errorMessage, errorCode))
+        AllowlistGate.runWithUnlock(this, prefs, viewModel, dialogManager) {
+            if (prefs.settingsLocked) {
+                biometricHelper.startBiometricSettingsAuth(object : BiometricHelper.CallbackSettings {
+                    override fun onAuthenticationSucceeded() {
+                        showQuickMenu()
                     }
-                }
-            })
-        } else {
-            showQuickMenu()
+                    override fun onAuthenticationFailed() {
+                        android.util.Log.e("Authentication", getString(R.string.text_authentication_failed))
+                    }
+                    override fun onAuthenticationError(errorCode: Int, errorMessage: CharSequence?) {
+                        if (errorCode != BiometricPrompt.ERROR_USER_CANCELED) {
+                            android.util.Log.e("Authentication", getString(R.string.text_authentication_error).format(errorMessage, errorCode))
+                        }
+                    }
+                })
+            } else {
+                showQuickMenu()
+            }
         }
+    }
+
+    /** Used by gesture OpenSettings action. */
+    fun openSettingsWithAuth() {
+        trySettings()
     }
 
     private fun trySettings() {
@@ -1173,31 +1182,33 @@ class HomeFragmentCompose : Fragment() {
             VibrationHelper.trigger(VibrationHelper.Effect.LONG_PRESS)
         } catch (_: Exception) {}
         viewLifecycleOwner.lifecycleScope.launch(Dispatchers.Main) {
-            if (prefs.settingsLocked) {
-                biometricHelper.startBiometricSettingsAuth(object : BiometricHelper.CallbackSettings {
-                    override fun onAuthenticationSucceeded() {
-                        sendToSettingFragment()
-                    }
-
-                    override fun onAuthenticationFailed() {
-                        android.util.Log.e("Authentication", getString(R.string.text_authentication_failed))
-                    }
-
-                    override fun onAuthenticationError(errorCode: Int, errorMessage: CharSequence?) {
-                        when (errorCode) {
-                            BiometricPrompt.ERROR_USER_CANCELED -> android.util.Log.e(
-                                "Authentication",
-                                getString(R.string.text_authentication_cancel)
-                            )
-                            else -> android.util.Log.e(
-                                "Authentication",
-                                getString(R.string.text_authentication_error).format(errorMessage, errorCode)
-                            )
+            AllowlistGate.runWithUnlock(this@HomeFragmentCompose, prefs, viewModel, dialogManager) {
+                if (prefs.settingsLocked) {
+                    biometricHelper.startBiometricSettingsAuth(object : BiometricHelper.CallbackSettings {
+                        override fun onAuthenticationSucceeded() {
+                            sendToSettingFragment()
                         }
-                    }
-                })
-            } else {
-                sendToSettingFragment()
+
+                        override fun onAuthenticationFailed() {
+                            android.util.Log.e("Authentication", getString(R.string.text_authentication_failed))
+                        }
+
+                        override fun onAuthenticationError(errorCode: Int, errorMessage: CharSequence?) {
+                            when (errorCode) {
+                                BiometricPrompt.ERROR_USER_CANCELED -> android.util.Log.e(
+                                    "Authentication",
+                                    getString(R.string.text_authentication_cancel)
+                                )
+                                else -> android.util.Log.e(
+                                    "Authentication",
+                                    getString(R.string.text_authentication_error).format(errorMessage, errorCode)
+                                )
+                            }
+                        }
+                    })
+                } else {
+                    sendToSettingFragment()
+                }
             }
         }
     }

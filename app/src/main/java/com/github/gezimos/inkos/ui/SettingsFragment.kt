@@ -711,7 +711,8 @@ class SettingsFragment : Fragment() {
                 val tag = when (idx) {
                     0 -> ""
                     1 -> "en"
-                    else -> "zh-CN"
+                    2 -> "zh-CN"
+                    else -> "ru"
                 }
                 // API 33+ 走平台 LocaleManager 会被系统当 home 任务重启，在本机直接抛
                 // "Can't change activity type once set"；AppLocale 自己存 tag + 自己套 locale。
@@ -781,11 +782,13 @@ class SettingsFragment : Fragment() {
             val languageOptions = listOf(
                 stringResource(R.string.language_system),
                 stringResource(R.string.language_english),
-                stringResource(R.string.language_chinese)
+                stringResource(R.string.language_chinese),
+                stringResource(R.string.language_russian)
             )
             val currentLanguageTag = AppLocale.currentTag(requireContext())
             val languageIndex = when {
                 currentLanguageTag.startsWith("zh") -> 2
+                currentLanguageTag.startsWith("ru") -> 3
                 currentLanguageTag.startsWith("en") -> 1
                 else -> 0
             }

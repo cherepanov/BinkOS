@@ -80,6 +80,7 @@ object Constants {
     const val INKOS_SHORTCUT_HUB = "inkos_hub"
     const val INKOS_SHORTCUT_RECENTS = "inkos_recents"
     const val INKOS_SHORTCUT_SETTINGS = "inkos_settings"
+    const val INKOS_SHORTCUT_PHONE = "inkos_phone"
 
     const val ACTION_OPEN_APP_DRAWER = "com.github.gezimos.inkos.action.OPEN_APP_DRAWER"
     const val ACTION_OPEN_NOTIFICATIONS = "com.github.gezimos.inkos.action.OPEN_NOTIFICATIONS"
@@ -87,6 +88,7 @@ object Constants {
     const val ACTION_OPEN_HUB = "com.github.gezimos.inkos.action.OPEN_HUB"
     const val ACTION_OPEN_RECENTS = "com.github.gezimos.inkos.action.OPEN_RECENTS"
     const val ACTION_OPEN_SETTINGS = "com.github.gezimos.inkos.action.OPEN_SETTINGS"
+    const val ACTION_OPEN_PHONE = "com.github.gezimos.inkos.action.OPEN_PHONE"
 
 
     const val INTERNAL_CONTACT_PREFIX = "com.inkos.contact."
@@ -94,6 +96,7 @@ object Constants {
     const val INTERNAL_SETTINGS = "com.inkos.settings"
     const val INTERNAL_MUSIC = "com.inkos.music"
     const val INTERNAL_FILES = "com.inkos.files"
+    const val INTERNAL_PROTECTED = "com.inkos.protected"
 
     // Separators
     const val SEPARATOR_EMPTY = "com.inkos.separator.empty"
@@ -271,6 +274,7 @@ object Constants {
         SetQuoteWidget,
         EditFavorites,
         EditHiddenApps,
+        EditAllowlist,
         SetShortcutLeft,
         SetShortcutRight,
 
@@ -292,6 +296,7 @@ object Constants {
     RestartApp,
     ExitLauncher,
     OpenHub,
+    OpenPhone,
     OpenSettings,
     Search,
     TogglePrivateSpace,
@@ -301,7 +306,7 @@ object Constants {
             /** inkOS-related actions for gesture picker Tab 2 */
             val INKOS_ACTIONS = listOf(
                 OpenAppDrawer, OpenLettersScreen, OpenRecentsScreen,
-                OpenSimpleTray, OpenHub, OpenSettings, Search, EinkRefresh, Brightness
+                OpenSimpleTray, OpenHub, OpenPhone, OpenSettings, Search, EinkRefresh, Brightness
             )
             /** System actions for gesture picker Tab 3 */
             val SYSTEM_ACTIONS = listOf(
@@ -320,6 +325,7 @@ object Constants {
                 OpenRecentsScreen -> context.getString(R.string.shortcut_recents_short)
                 OpenSimpleTray -> context.getString(R.string.simple_tray_title)
                 OpenHub -> context.getString(R.string.shortcut_hub_short)
+                OpenPhone -> context.getString(R.string.phone_title)
                 OpenSettings -> context.getString(R.string.settings_label)
                 OpenAppDrawer -> context.getString(R.string.app_drawer)
                 EinkRefresh -> context.getString(R.string.eink_refresh)
@@ -345,6 +351,7 @@ object Constants {
                 OpenRecentsScreen -> stringResource(R.string.shortcut_recents_short)
                 OpenSimpleTray -> stringResource(R.string.simple_tray_title)
                 OpenHub -> stringResource(R.string.shortcut_hub_short)
+                OpenPhone -> stringResource(R.string.phone_title)
                 OpenSettings -> stringResource(R.string.settings_label)
                 OpenAppDrawer -> stringResource(R.string.app_drawer)
                 EinkRefresh -> stringResource(R.string.eink_refresh)
