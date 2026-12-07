@@ -122,10 +122,12 @@ object SettingsComposable {
      * 墨水屏上观感就是「药丸太胖」，顶行还会被视口上沿裁掉（2026-12-01 Merc 反馈）。
      */
     @Composable
-    fun Modifier.rowFocusIsland(active: Boolean): Modifier {
+    fun Modifier.rowFocusIsland(
+        active: Boolean,
+        textIslandsShape: Int = LocalPrefs.current?.textIslandsShape ?: 0,
+    ): Modifier {
         val textColor = Theme.colors.text
         val density = LocalDensity.current
-        val shape = LocalPrefs.current?.textIslandsShape ?: 0
         return this
             .graphicsLayer(clip = false)
             .drawBehind {
@@ -136,7 +138,7 @@ object SettingsComposable {
                         topLeft = Offset(-pad, 0f),
                         size = Size(size.width + pad * 2f, size.height),
                         cornerRadius = ShapeHelper.getCornerRadius(
-                            textIslandsShape = shape,
+                            textIslandsShape = textIslandsShape,
                             height = size.height,
                             density = density
                         )

@@ -275,6 +275,8 @@ object Constants {
         EditFavorites,
         EditHiddenApps,
         EditAllowlist,
+        /** Full app list after PIN; tap launches (no allowlist checkboxes). */
+        ProtectedLaunch,
         SetShortcutLeft,
         SetShortcutRight,
 

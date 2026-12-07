@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.Dialpad
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -32,7 +33,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
@@ -40,6 +43,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -173,42 +177,49 @@ class PhoneFragment : Fragment() {
                             arguments?.getString("number")?.takeIf { it.isNotBlank() }
                         }
                         val onFocusExitUp = { tabsFocused = true }
-                        when (tab) {
-                            0 -> DialerUI(
-                                activity = requireActivity(),
-                                onRequestCallPermission = {
-                                    callPermissionLauncher.launch(Manifest.permission.CALL_PHONE)
-                                },
-                                onRequestDefaultDialer = {
-                                    CallLauncher.requestDefaultDialerIntent(requireContext())
-                                        ?.let { dialerRoleLauncher.launch(it) }
-                                },
-                                initialNumber = initialNumber,
-                                contentFocused = !tabsFocused,
-                                onFocusExitUp = onFocusExitUp,
-                                modifier = Modifier.weight(1f)
-                            )
-                            1 -> ContactsTab(
-                                activity = requireActivity(),
-                                onRequestCallPermission = {
-                                    callPermissionLauncher.launch(Manifest.permission.CALL_PHONE)
-                                },
-                                contentFocused = !tabsFocused,
-                                onFocusExitUp = onFocusExitUp,
-                                modifier = Modifier.weight(1f)
-                            )
-                            else -> RecentsTab(
-                                activity = requireActivity(),
-                                onRequestCallPermission = {
-                                    callPermissionLauncher.launch(Manifest.permission.CALL_PHONE)
-                                },
-                                onRequestCallLogPermission = {
-                                    callLogPermissionLauncher.launch(Manifest.permission.READ_CALL_LOG)
-                                },
-                                contentFocused = !tabsFocused,
-                                onFocusExitUp = onFocusExitUp,
-                                modifier = Modifier.weight(1f)
-                            )
+                        // Keep all tabs composed so dialer number / list scroll survive tab switches.
+                        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                            PhoneTabPane(visible = tab == 0) {
+                                DialerUI(
+                                    activity = requireActivity(),
+                                    onRequestCallPermission = {
+                                        callPermissionLauncher.launch(Manifest.permission.CALL_PHONE)
+                                    },
+                                    onRequestDefaultDialer = {
+                                        CallLauncher.requestDefaultDialerIntent(requireContext())
+                                            ?.let { dialerRoleLauncher.launch(it) }
+                                    },
+                                    initialNumber = initialNumber,
+                                    contentFocused = !tabsFocused && tab == 0,
+                                    onFocusExitUp = onFocusExitUp,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            }
+                            PhoneTabPane(visible = tab == 1) {
+                                ContactsTab(
+                                    activity = requireActivity(),
+                                    onRequestCallPermission = {
+                                        callPermissionLauncher.launch(Manifest.permission.CALL_PHONE)
+                                    },
+                                    contentFocused = !tabsFocused && tab == 1,
+                                    onFocusExitUp = onFocusExitUp,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            }
+                            PhoneTabPane(visible = tab == 2) {
+                                RecentsTab(
+                                    activity = requireActivity(),
+                                    onRequestCallPermission = {
+                                        callPermissionLauncher.launch(Manifest.permission.CALL_PHONE)
+                                    },
+                                    onRequestCallLogPermission = {
+                                        callLogPermissionLauncher.launch(Manifest.permission.READ_CALL_LOG)
+                                    },
+                                    contentFocused = !tabsFocused && tab == 2,
+                                    onFocusExitUp = onFocusExitUp,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            }
                         }
                     }
                 }
@@ -236,5 +247,22 @@ class PhoneFragment : Fragment() {
         ) {
             contactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
         }
+    }
+}
+
+/** Keep tab in composition; invisible tabs stay fully sized but undrawn / unfocusable / under z-order. */
+@Composable
+private fun PhoneTabPane(visible: Boolean, content: @Composable () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .zIndex(if (visible) 1f else 0f)
+            .graphicsLayer {
+                alpha = if (visible) 1f else 0f
+                clip = true
+            }
+            .focusProperties { canFocus = visible }
+    ) {
+        content()
     }
 }

@@ -17,6 +17,15 @@ android {
         targetSdk = 36
         versionCode = 13
         versionName = "0.3.0"
+        // Bundled dialer/contacts fixtures. Disable: -PseedTestContacts=false or SEED_TEST_CONTACTS=0
+        val seedTestContacts = when {
+            project.hasProperty("seedTestContacts") ->
+                (project.property("seedTestContacts") as String).toBoolean()
+            System.getenv("SEED_TEST_CONTACTS") != null ->
+                System.getenv("SEED_TEST_CONTACTS") !in setOf("0", "false", "False", "FALSE")
+            else -> true
+        }
+        buildConfigField("boolean", "SEED_TEST_CONTACTS", seedTestContacts.toString())
     }
 
     dependenciesInfo {

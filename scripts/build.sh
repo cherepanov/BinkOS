@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build Bink OS APK. Default: release (prod).
 # Usage: scripts/build.sh [release|debug]
+# Optional: SEED_TEST_CONTACTS=0 to omit bundled dialer test contacts (BuildConfig.SEED_TEST_CONTACTS).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

@@ -2,10 +2,23 @@ package com.github.gezimos.inkos.ui.phone
 
 import android.content.Context
 import android.provider.ContactsContract
+import com.github.gezimos.inkos.BuildConfig
 import com.github.gezimos.inkos.helper.ContactsHelper
 
 object PhoneContactsLoader {
     fun loadWithPhones(context: Context): List<PhoneContact> {
+        val system = loadSystem(context)
+        return mergeWithTestSeeds(system, BuildConfig.SEED_TEST_CONTACTS)
+    }
+
+    /** Pure merge so seed-on/off stays unit-testable without Android. */
+    internal fun mergeWithTestSeeds(
+        system: List<PhoneContact>,
+        seedEnabled: Boolean,
+    ): List<PhoneContact> =
+        if (seedEnabled) TestContacts.all + system else system
+
+    private fun loadSystem(context: Context): List<PhoneContact> {
         if (!ContactsHelper.hasContactsPermission(context)) return emptyList()
         val byId = linkedMapOf<String, MutablePhone>()
         try {

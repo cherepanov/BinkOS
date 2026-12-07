@@ -249,11 +249,13 @@ fun AppsDrawerLayout(
                             state.flag == Constants.AppDrawerFlag.HiddenApps ||
                             state.flag == Constants.AppDrawerFlag.EditFavorites ||
                             state.flag == Constants.AppDrawerFlag.EditHiddenApps ||
-                            state.flag == Constants.AppDrawerFlag.EditAllowlist
+                            state.flag == Constants.AppDrawerFlag.EditAllowlist ||
+                            state.flag == Constants.AppDrawerFlag.ProtectedLaunch
                         ) {
                             item(key = "title") {
                                 val titleText = when (state.flag) {
-                                    Constants.AppDrawerFlag.SetHomeApp -> stringResource(R.string.apps_header_select)
+                                    Constants.AppDrawerFlag.SetHomeApp,
+                                    Constants.AppDrawerFlag.ProtectedLaunch -> stringResource(R.string.apps_header_select)
                                     Constants.AppDrawerFlag.HiddenApps -> stringResource(R.string.apps_header_hidden)
                                     Constants.AppDrawerFlag.EditFavorites -> stringResource(R.string.apps_header_count_fmt, selectedFavoritesCount, maxFavorites)
                                     Constants.AppDrawerFlag.EditHiddenApps -> stringResource(R.string.apps_header_hidden_count_fmt, selectedFavoritesCount)

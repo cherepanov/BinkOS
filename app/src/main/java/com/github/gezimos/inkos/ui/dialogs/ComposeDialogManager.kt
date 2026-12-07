@@ -352,11 +352,13 @@ class ComposeDialogManager(val context: Context, val activity: Activity) {
     }
 
     fun showProtectedMenu(
+        onOpenApp: () -> Unit,
         onManageApps: () -> Unit,
         onChangePin: () -> Unit,
         onDisable: () -> Unit,
     ) {
         val options = listOf(
+            context.getString(R.string.protected_open_app),
             context.getString(R.string.protected_manage_apps),
             context.getString(R.string.protected_change_pin),
             context.getString(R.string.protected_disable),
@@ -369,9 +371,10 @@ class ComposeDialogManager(val context: Context, val activity: Activity) {
                 onSelect = { _, index ->
                     postAfterSheet {
                         when (index) {
-                            0 -> onManageApps()
-                            1 -> onChangePin()
-                            2 -> onDisable()
+                            0 -> onOpenApp()
+                            1 -> onManageApps()
+                            2 -> onChangePin()
+                            3 -> onDisable()
                         }
                     }
                 },

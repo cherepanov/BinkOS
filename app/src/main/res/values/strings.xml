@@ -246,6 +246,7 @@
     <string name="phone_tab_recents">Recents</string>
     <string name="phone_call">Call</string>
     <string name="phone_backspace">Delete</string>
+    <string name="phone_star_plus_label">*/+</string>
     <string name="phone_default_dialer_hint">For the in-call screen, make Bink OS the default phone app.</string>
     <string name="phone_make_default">Make default</string>
     <string name="phone_no_contacts">No contacts with phone numbers</string>
@@ -1164,6 +1165,7 @@
     <string name="protected_enter_pin">Enter PIN</string>
     <string name="protected_change_pin">Change PIN</string>
     <string name="protected_disable">Disable protection</string>
+    <string name="protected_open_app">Open app</string>
     <string name="protected_manage_apps">Choose apps</string>
     <string name="protected_pin_mismatch">PINs do not match</string>
     <string name="protected_pin_invalid">PIN must be 4–8 digits</string>

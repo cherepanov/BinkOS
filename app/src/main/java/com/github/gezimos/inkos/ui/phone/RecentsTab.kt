@@ -67,8 +67,10 @@ fun RecentsTab(
         }
     }
 
-    LaunchedEffect(contentFocused, filtered.size) {
-        if (contentFocused) selectedIndex = 0
+    LaunchedEffect(filtered.size) {
+        if (selectedIndex >= filtered.size) {
+            selectedIndex = (filtered.size - 1).coerceAtLeast(0)
+        }
     }
 
     LaunchedEffect(selectedIndex, filtered.size, contentFocused) {
@@ -144,7 +146,7 @@ fun RecentsTab(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .then(Modifier.rowFocusIsland(active))
+                        .then(Modifier.rowFocusIsland(active, textIslandsShape = 1))
                         .phoneListRowClick {
                             selectedIndex = index
                             if (entry.number.isNotEmpty()) {

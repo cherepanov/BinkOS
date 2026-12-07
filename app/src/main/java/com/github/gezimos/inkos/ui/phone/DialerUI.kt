@@ -5,6 +5,8 @@ import android.media.AudioManager
 import android.media.ToneGenerator
 import android.provider.Settings
 import android.view.KeyEvent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusable
@@ -17,6 +19,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Backspace
 import androidx.compose.material.icons.rounded.Phone
@@ -34,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
@@ -78,20 +85,42 @@ fun DialerUI(
     var focusZone by remember { mutableStateOf(DialerFocusZone.KEYPAD) }
     var padIndex by remember { mutableIntStateOf(KeypadFocus.DEFAULT_INDEX) }
     var suggestionIndex by remember { mutableIntStateOf(0) }
-    var numberRowFocusBackspace by remember { mutableStateOf(false) }
     val rootFocus = remember { FocusRequester() }
+    val suggestionsListState = rememberLazyListState()
     val speedDial = remember { SpeedDialPrefs(prefs.sharedPrefs) }
     var tones by remember { mutableStateOf<ToneGenerator?>(null) }
+    // Soft rounded rects for pad keys — not stadium/half-circle pills.
+    val dialerBtnShape = remember(screenScale) { RoundedCornerShape(8.dp.scaled(screenScale)) }
 
     val suggestions = remember(number, contacts) {
-        T9.suggest(number, contacts).take(4)
+        T9.suggest(number, contacts)
     }
 
     val isDefault = remember { CallLauncher.isDefaultDialer(context) }
 
     LaunchedEffect(Unit) {
         contacts = withContext(Dispatchers.IO) { PhoneContactsLoader.loadWithPhones(context) }
-        rootFocus.requestFocus()
+    }
+
+    LaunchedEffect(contentFocused) {
+        if (contentFocused) rootFocus.requestFocus()
+    }
+
+    // Don't leave focus parked on a blank suggestions area after T9 clears.
+    LaunchedEffect(suggestions.size, focusZone) {
+        if (focusZone == DialerFocusZone.SUGGESTIONS && suggestions.isEmpty()) {
+            focusZone = DialerFocusZone.NUMBER_ROW
+        } else if (suggestionIndex >= suggestions.size && suggestions.isNotEmpty()) {
+            suggestionIndex = suggestions.lastIndex
+        }
+    }
+
+    LaunchedEffect(suggestionIndex, focusZone, suggestions.size) {
+        if (focusZone == DialerFocusZone.SUGGESTIONS && suggestions.isNotEmpty()) {
+            suggestionsListState.scrollToIndexIfNeeded(
+                suggestionIndex.coerceIn(0, suggestions.lastIndex)
+            )
+        }
     }
 
     DisposableEffect(Unit) {
@@ -135,12 +164,8 @@ fun DialerUI(
 
     fun longPress(key: Char): Boolean {
         return when (key) {
-            '0' -> {
-                if (number.isNotEmpty() && number.last() == '0') {
-                    number = number.dropLast(1) + "+"
-                } else {
-                    number += "+"
-                }
+            '*' -> {
+                number = DialerLongPress.insertPlus(number)
                 true
             }
             '1' -> {
@@ -169,6 +194,16 @@ fun DialerUI(
         appendKey(key)
     }
 
+    fun firstVisibleSuggestionIndex(): Int {
+        val layout = suggestionsListState.layoutInfo
+        val visible = layout.visibleItemsInfo
+        if (visible.isEmpty()) return 0
+        val start = layout.viewportStartOffset
+        val end = layout.viewportEndOffset
+        val firstFull = visible.firstOrNull { it.offset >= start && it.offset + it.size <= end }
+        return firstFull?.index ?: visible.first().index
+    }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -187,9 +222,14 @@ fun DialerUI(
                     return@onPreviewKeyEvent false
                 }
                 val code = event.nativeKeyEvent.keyCode
+                val native = event.nativeKeyEvent
                 val digit = KeypadFocus.isDigitKey(code)
+                val longPressKey = native.isLongPress || native.repeatCount > 8
                 if (digit != null) {
-                    appendKey(digit)
+                    when {
+                        longPressKey -> longPress(digit)
+                        native.repeatCount == 0 -> appendKey(digit)
+                    }
                     return@onPreviewKeyEvent true
                 }
                 when (code) {
@@ -208,7 +248,7 @@ fun DialerUI(
                     KeyEvent.KEYCODE_DPAD_LEFT -> {
                         when (focusZone) {
                             DialerFocusZone.KEYPAD -> padIndex = KeypadFocus.moveLeft(padIndex)
-                            DialerFocusZone.NUMBER_ROW -> numberRowFocusBackspace = false
+                            DialerFocusZone.NUMBER_ROW -> {} // number row focus is always backspace
                             DialerFocusZone.SUGGESTIONS -> {}
                             DialerFocusZone.CALL -> {}
                         }
@@ -217,38 +257,38 @@ fun DialerUI(
                     KeyEvent.KEYCODE_DPAD_RIGHT -> {
                         when (focusZone) {
                             DialerFocusZone.KEYPAD -> padIndex = KeypadFocus.moveRight(padIndex)
-                            DialerFocusZone.NUMBER_ROW -> numberRowFocusBackspace = true
+                            DialerFocusZone.NUMBER_ROW -> {}
                             DialerFocusZone.SUGGESTIONS -> {}
                             DialerFocusZone.CALL -> {}
                         }
                         true
                     }
                     KeyEvent.KEYCODE_DPAD_UP -> {
-                        when (focusZone) {
-                            DialerFocusZone.CALL -> focusZone = DialerFocusZone.KEYPAD
-                            DialerFocusZone.KEYPAD -> {
-                                val next = KeypadFocus.moveUp(padIndex)
-                                if (next / KeypadFocus.COLS == KeypadFocus.ROWS - 1 &&
-                                    padIndex / KeypadFocus.COLS == 0
-                                ) {
-                                    // wrapped from top → leave pad upward
-                                    focusZone = DialerFocusZone.NUMBER_ROW
-                                    numberRowFocusBackspace = false
-                                } else {
-                                    padIndex = next
+                        when (
+                            val nav = DialerFocusNav.moveUp(
+                                zone = when (focusZone) {
+                                    DialerFocusZone.CALL -> DialerZone.CALL
+                                    DialerFocusZone.KEYPAD -> DialerZone.KEYPAD
+                                    DialerFocusZone.NUMBER_ROW -> DialerZone.NUMBER_ROW
+                                    DialerFocusZone.SUGGESTIONS -> DialerZone.SUGGESTIONS
+                                },
+                                suggestionCount = suggestions.size,
+                                suggestionIndex = suggestionIndex,
+                                padIndex = padIndex,
+                                firstVisibleSuggestionIndex = firstVisibleSuggestionIndex(),
+                            )
+                        ) {
+                            DialerNav.ExitUp -> onFocusExitUp()
+                            DialerNav.ExitSuggestionsDown -> focusZone = DialerFocusZone.NUMBER_ROW
+                            is DialerNav.Zone -> {
+                                focusZone = when (nav.zone) {
+                                    DialerZone.CALL -> DialerFocusZone.CALL
+                                    DialerZone.KEYPAD -> DialerFocusZone.KEYPAD
+                                    DialerZone.NUMBER_ROW -> DialerFocusZone.NUMBER_ROW
+                                    DialerZone.SUGGESTIONS -> DialerFocusZone.SUGGESTIONS
                                 }
-                            }
-                            DialerFocusZone.NUMBER_ROW -> {
-                                if (suggestions.isNotEmpty()) {
-                                    focusZone = DialerFocusZone.SUGGESTIONS
-                                    suggestionIndex = suggestions.lastIndex
-                                } else {
-                                    onFocusExitUp()
-                                }
-                            }
-                            DialerFocusZone.SUGGESTIONS -> {
-                                if (suggestionIndex > 0) suggestionIndex--
-                                else onFocusExitUp()
+                                if (nav.zone == DialerZone.KEYPAD) padIndex = nav.padIndex
+                                if (nav.zone == DialerZone.SUGGESTIONS) suggestionIndex = nav.suggestionIndex
                             }
                         }
                         true
@@ -256,10 +296,15 @@ fun DialerUI(
                     KeyEvent.KEYCODE_DPAD_DOWN -> {
                         when (focusZone) {
                             DialerFocusZone.SUGGESTIONS -> {
-                                if (suggestionIndex < suggestions.lastIndex) {
-                                    suggestionIndex++
-                                } else {
-                                    focusZone = DialerFocusZone.NUMBER_ROW
+                                when (
+                                    val nav = DialerFocusNav.moveSuggestionsDown(
+                                        suggestions.size,
+                                        suggestionIndex,
+                                    )
+                                ) {
+                                    DialerNav.ExitSuggestionsDown -> focusZone = DialerFocusZone.NUMBER_ROW
+                                    is DialerNav.Zone -> suggestionIndex = nav.suggestionIndex
+                                    else -> {}
                                 }
                             }
                             DialerFocusZone.NUMBER_ROW -> focusZone = DialerFocusZone.KEYPAD
@@ -279,14 +324,24 @@ fun DialerUI(
                     }
                     KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
                         when (focusZone) {
-                            DialerFocusZone.KEYPAD -> activatePadKey()
-                            DialerFocusZone.NUMBER_ROW -> {
-                                if (numberRowFocusBackspace) deleteLast() else {}
+                            DialerFocusZone.KEYPAD -> {
+                                when {
+                                    longPressKey -> longPress(KeypadFocus.keyAt(padIndex))
+                                    native.repeatCount == 0 -> activatePadKey()
+                                }
                             }
-                            DialerFocusZone.CALL -> placeCall()
+                            DialerFocusZone.NUMBER_ROW -> {
+                                if (native.repeatCount == 0 && !longPressKey) deleteLast()
+                            }
+                            DialerFocusZone.CALL -> {
+                                if (native.repeatCount == 0 && !longPressKey) placeCall()
+                            }
                             DialerFocusZone.SUGGESTIONS -> {
-                                suggestions.getOrNull(suggestionIndex)?.let {
-                                    number = it.number
+                                if (native.repeatCount == 0 && !longPressKey) {
+                                    suggestions.getOrNull(suggestionIndex)?.let {
+                                        number = it.number
+                                        placeCall(it.number)
+                                    }
                                 }
                             }
                         }
@@ -327,26 +382,31 @@ fun DialerUI(
             }
         }
 
-        Column(
+        LazyColumn(
+            state = suggestionsListState,
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
         ) {
-            suggestions.forEachIndexed { index, suggestion ->
-                val active = focusZone == DialerFocusZone.SUGGESTIONS && suggestionIndex == index
+            itemsIndexed(
+                suggestions,
+                key = { _, s -> "${s.contact.id}:${s.number}" },
+            ) { index, suggestion ->
+                val active = contentFocused && focusZone == DialerFocusZone.SUGGESTIONS && suggestionIndex == index
                 Text(
-                    text = "${suggestion.contact.displayName}\n${suggestion.number}",
+                    text = suggestion.contact.displayName,
                     color = if (active) bgColor else textColor,
                     fontSize = 16.sp.scaled(screenScale),
                     modifier = Modifier
                         .fillMaxWidth()
                         .then(with(com.github.gezimos.inkos.ui.compose.SettingsComposable) {
-                            Modifier.rowFocusIsland(active)
+                            Modifier.rowFocusIsland(active, textIslandsShape = 1)
                         })
                         .clickable {
                             number = suggestion.number
                             focusZone = DialerFocusZone.SUGGESTIONS
                             suggestionIndex = index
+                            placeCall(suggestion.number)
                         }
                         .padding(vertical = 6.dp)
                 )
@@ -368,7 +428,7 @@ fun DialerUI(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
-            val backActive = focusZone == DialerFocusZone.NUMBER_ROW && numberRowFocusBackspace
+            val backActive = contentFocused && focusZone == DialerFocusZone.NUMBER_ROW
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.Backspace,
                 contentDescription = stringResource(R.string.phone_backspace),
@@ -376,7 +436,14 @@ fun DialerUI(
                 modifier = Modifier
                     .size(40.dp.scaled(screenScale))
                     .then(with(com.github.gezimos.inkos.ui.compose.SettingsComposable) {
-                        Modifier.pillHighlight(backActive, inset = 4.dp, color = textColor, outerHorizontal = 4.dp, outerVertical = 4.dp)
+                        Modifier.pillHighlight(
+                            backActive,
+                            inset = 4.dp,
+                            color = textColor,
+                            outerHorizontal = 4.dp,
+                            outerVertical = 4.dp,
+                            textIslandsShape = 1,
+                        )
                     })
                     .clickable(enabled = number.isNotEmpty()) {
                         deleteLast()
@@ -385,7 +452,7 @@ fun DialerUI(
             )
         }
 
-        // Keypad 3×4
+        // Keypad 3×4 — rounded rect keys (fixed radius), not stadium pills.
         Column(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(6.dp.scaled(screenScale))
@@ -398,20 +465,13 @@ fun DialerUI(
                     for (col in 0 until KeypadFocus.COLS) {
                         val index = row * KeypadFocus.COLS + col
                         val key = KeypadFocus.keyAt(index)
-                        val active = focusZone == DialerFocusZone.KEYPAD && padIndex == index
+                        val active = contentFocused && focusZone == DialerFocusZone.KEYPAD && padIndex == index
                         Box(
                             modifier = Modifier
                                 .weight(1f)
                                 .heightIn(min = 52.dp.scaled(screenScale))
-                                .then(with(com.github.gezimos.inkos.ui.compose.SettingsComposable) {
-                                    Modifier.pillHighlight(
-                                        active,
-                                        inset = 2.dp,
-                                        color = textColor,
-                                        outerHorizontal = 2.dp,
-                                        outerVertical = 2.dp
-                                    )
-                                })
+                                .border(1.5.dp, textColor, dialerBtnShape)
+                                .background(if (active) textColor else Color.Transparent, dialerBtnShape)
                                 .combinedClickable(
                                     onClick = {
                                         focusZone = DialerFocusZone.KEYPAD
@@ -428,7 +488,11 @@ fun DialerUI(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = key.toString(),
+                                text = if (key == '*') {
+                                    stringResource(R.string.phone_star_plus_label)
+                                } else {
+                                    key.toString()
+                                },
                                 color = if (active) bgColor else textColor,
                                 fontSize = 22.sp.scaled(screenScale),
                                 fontWeight = FontWeight.Bold
@@ -439,20 +503,13 @@ fun DialerUI(
             }
         }
 
-        val callActive = focusZone == DialerFocusZone.CALL
+        val callActive = contentFocused && focusZone == DialerFocusZone.CALL
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 48.dp.scaled(screenScale))
-                .then(with(com.github.gezimos.inkos.ui.compose.SettingsComposable) {
-                    Modifier.pillHighlight(
-                        callActive,
-                        inset = 2.dp,
-                        color = textColor,
-                        outerHorizontal = 2.dp,
-                        outerVertical = 2.dp
-                    )
-                })
+                .border(1.5.dp, textColor, dialerBtnShape)
+                .background(if (callActive) textColor else Color.Transparent, dialerBtnShape)
                 .clickable {
                     focusZone = DialerFocusZone.CALL
                     placeCall()

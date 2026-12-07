@@ -245,6 +245,7 @@
  <string name="phone_tab_recents">最近</string>
  <string name="phone_call">呼叫</string>
  <string name="phone_backspace">删除</string>
+ <string name="phone_star_plus_label">*/+</string>
  <string name="phone_default_dialer_hint">如需应用内通话界面，请将 Bink OS 设为默认电话应用。</string>
  <string name="phone_make_default">设为默认</string>
  <string name="phone_no_contacts">没有带号码的联系人</string>
@@ -1162,6 +1163,7 @@
  <string name="protected_enter_pin">输入 PIN</string>
  <string name="protected_change_pin">更改 PIN</string>
  <string name="protected_disable">关闭保护</string>
+ <string name="protected_open_app">打开应用</string>
  <string name="protected_manage_apps">选择应用</string>
  <string name="protected_pin_mismatch">两次 PIN 不一致</string>
  <string name="protected_pin_invalid">PIN 须为 4–8 位数字</string>

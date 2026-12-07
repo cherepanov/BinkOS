@@ -132,7 +132,8 @@ class AppsFragment : Fragment() {
             flag == Constants.AppDrawerFlag.HiddenApps ||
             flag == Constants.AppDrawerFlag.EditFavorites ||
             flag == Constants.AppDrawerFlag.EditHiddenApps ||
-            flag == Constants.AppDrawerFlag.EditAllowlist
+            flag == Constants.AppDrawerFlag.EditAllowlist ||
+            flag == Constants.AppDrawerFlag.ProtectedLaunch
 
         if (includeHidden || flag == Constants.AppDrawerFlag.HiddenApps) {
             viewModel.getAppList(includeHiddenApps = includeHidden, flag = flag)
@@ -175,7 +176,8 @@ class AppsFragment : Fragment() {
                     }
                     if ((flag == Constants.AppDrawerFlag.HiddenApps ||
                             flag == Constants.AppDrawerFlag.EditHiddenApps ||
-                            flag == Constants.AppDrawerFlag.EditAllowlist) &&
+                            flag == Constants.AppDrawerFlag.EditAllowlist ||
+                            flag == Constants.AppDrawerFlag.ProtectedLaunch) &&
                         appsDrawer.hiddenApps.isEmpty()
                     ) {
                         viewModel.getHiddenApps()
@@ -185,7 +187,8 @@ class AppsFragment : Fragment() {
                 val baseAppList = when (flag) {
                     Constants.AppDrawerFlag.HiddenApps -> appsDrawer.hiddenApps
                     Constants.AppDrawerFlag.EditHiddenApps,
-                    Constants.AppDrawerFlag.EditAllowlist -> appsDrawer.appList + appsDrawer.hiddenApps
+                    Constants.AppDrawerFlag.EditAllowlist,
+                    Constants.AppDrawerFlag.ProtectedLaunch -> appsDrawer.appList + appsDrawer.hiddenApps
                     else -> appsDrawer.appList
                 }
                 val appsForDrawer = remember(baseAppList, flag) {
@@ -264,13 +267,14 @@ class AppsFragment : Fragment() {
                     finishAllowlistEditor(state.selectedAllowlist.toList())
                 }
                 
-                // Disable search for SetHomeApp/EditFavorites
+                // Disable search for SetHomeApp/EditFavorites/ProtectedLaunch
                 LaunchedEffect(appsDrawer.appDrawerSearchEnabled, flag) {
                     state.searchEnabled = (appsDrawer.appDrawerSearchEnabled || searchMode >= 0) &&
                         flag != Constants.AppDrawerFlag.SetHomeApp &&
                         flag != Constants.AppDrawerFlag.EditFavorites &&
                         flag != Constants.AppDrawerFlag.EditHiddenApps &&
-                        flag != Constants.AppDrawerFlag.EditAllowlist
+                        flag != Constants.AppDrawerFlag.EditAllowlist &&
+                        flag != Constants.AppDrawerFlag.ProtectedLaunch
                 }
                 
                 LaunchedEffect(state.showRenameOverlay) {
@@ -359,7 +363,8 @@ class AppsFragment : Fragment() {
                             flag == Constants.AppDrawerFlag.HiddenApps ||
                             flag == Constants.AppDrawerFlag.EditFavorites ||
                             flag == Constants.AppDrawerFlag.EditHiddenApps ||
-                            flag == Constants.AppDrawerFlag.EditAllowlist
+                            flag == Constants.AppDrawerFlag.EditAllowlist ||
+                            flag == Constants.AppDrawerFlag.ProtectedLaunch
                         ) {
                             rows++
                         }
@@ -1798,6 +1803,7 @@ class AppsFragment : Fragment() {
                 prefs.appAllowlistEnabled = true
             }
             dialogManager.showProtectedMenu(
+                onOpenApp = { openProtectedLauncher() },
                 onManageApps = { openAllowlistEditor() },
                 onChangePin = { promptSetPin { } },
                 onDisable = {
@@ -1834,16 +1840,19 @@ class AppsFragment : Fragment() {
     }
 
     private fun openAllowlistEditor() {
+        navigateAppsFlag(Constants.AppDrawerFlag.EditAllowlist)
+    }
+
+    private fun openProtectedLauncher() {
+        navigateAppsFlag(Constants.AppDrawerFlag.ProtectedLaunch)
+    }
+
+    private fun navigateAppsFlag(drawerFlag: Constants.AppDrawerFlag) {
+        val args = androidx.core.os.bundleOf("flag" to drawerFlag.toString())
         try {
-            findNavController().navigate(
-                R.id.appsFragment,
-                androidx.core.os.bundleOf("flag" to Constants.AppDrawerFlag.EditAllowlist.toString())
-            )
+            findNavController().navigate(R.id.appsFragment, args)
         } catch (_: Exception) {
-            findNavController().navigate(
-                R.id.appListFragment,
-                androidx.core.os.bundleOf("flag" to Constants.AppDrawerFlag.EditAllowlist.toString())
-            )
+            findNavController().navigate(R.id.appListFragment, args)
         }
     }
 }

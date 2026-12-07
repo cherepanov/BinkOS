@@ -48,8 +48,10 @@ fun ContactsTab(
         contacts = withContext(Dispatchers.IO) { PhoneContactsLoader.loadWithPhones(context) }
     }
 
-    LaunchedEffect(contentFocused) {
-        if (contentFocused) selectedIndex = 0
+    LaunchedEffect(contacts.size) {
+        if (selectedIndex >= contacts.size) {
+            selectedIndex = (contacts.size - 1).coerceAtLeast(0)
+        }
     }
 
     LaunchedEffect(selectedIndex, contacts.size, contentFocused) {
@@ -94,7 +96,7 @@ fun ContactsTab(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .then(Modifier.rowFocusIsland(active))
+                    .then(Modifier.rowFocusIsland(active, textIslandsShape = 1))
                     .phoneListRowClick {
                         selectedIndex = index
                         val number = contact.numbers.firstOrNull() ?: return@phoneListRowClick

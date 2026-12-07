@@ -58,7 +58,7 @@ object T9 {
     }
 
     fun keypadLabel(key: Char, showsCyrillic: Boolean): String {
-        if (key == '0') return "+"
+        if (key == '*') return "+"
         val all = lettersFor(key)
         val latin = all.filter { it in 'a'..'z' }.uppercase()
         val cyrillic = if (showsCyrillic) {
